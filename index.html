@@ -2928,6 +2928,14 @@ body {
 .publication-media img { display: block; width: 100%; height: auto; object-fit: contain; }
 .publication-media::after { display: none; }
 .awards-item { white-space: normal; overflow-wrap: anywhere; }
+.experience-heading { font-size: 1.07rem; line-height: 1.45; }
+.experience-heading a { color: #0969b8 !important; font-weight: 700; text-decoration: none; }
+.experience-heading a:hover { text-decoration: underline; }
+.experience-heading span { color: var(--text-primary); }
+.experience-period { margin: 0.45rem 0 0.65rem; color: var(--text-secondary); font-size: 0.98rem; }
+.experience-period b { font-style: italic; }
+.experience-details { padding-left: 1.15rem; margin: 0; color: var(--text-secondary); font-size: 0.96rem; line-height: 1.65; }
+.experience-logo { width: 80px; height: 80px; padding: 7px; object-fit: contain; background: #fff; border: 1px solid #e3e8ed; border-radius: 8px; }
 .main-content-area .paper-title { font-family: "Source Sans Pro", sans-serif; font-size: 1.08rem; line-height: 1.35; font-weight: 700; text-decoration: none; }
 .main-content-area a.paper-title:hover { color: var(--accent-color, #28628d) !important; }
 .main-content-area .paper-summary { margin: 0.65rem 0 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.55; }
@@ -3027,6 +3035,7 @@ body {
                     <a href="#news">News</a>
                     <a href="#publications">Publications</a>
                     <a href="#education">Education</a>
+                    <a href="#experience">Experience</a>
                     <a href="#awards">Awards</a>
                 </nav>
             </div>
@@ -3131,6 +3140,21 @@ body {
             <ul class="xp-list">
                 <li class="xp-item"><img class="xp-logo xp-logo-school" src="https://www.nwpu.edu.cn/images/logo2.png" alt="Northwestern Polytechnical University" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Northwestern Polytechnical University</span><span class="xp-time">2026.09 – Present</span></div><div class="xp-sub"><span class="xp-role">M.S. Student</span><span class="xp-mentor">School of Mathematics and Statistics · Xi'an</span></div><div class="xp-desc">M.S. research focus: Game Theory, Reinforcement Learning, and Game Optimization.</div></div></li>
                 <li class="xp-item"><img class="xp-logo xp-logo-school" src="https://www.xju.edu.cn/images/xinjiangdaxuexiaohuicuti_00.jpg" alt="Xinjiang University" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Xinjiang University</span><span class="xp-time">Undergraduate study</span></div><div class="xp-sub"><span class="xp-role">Undergraduate Student</span><span class="xp-mentor">School of Mathematics and System Science · Xinjiang</span></div><div class="xp-desc">Outstanding Graduate. Academic standing: Top 5%.</div></div></li>
+            </ul>
+
+            <h2 id="experience">Research Experience</h2>
+            <ul class="xp-list">
+                <li class="xp-item experience-item">
+                    <img class="xp-logo experience-logo" src="./pku-logo.png" alt="Peking University emblem" loading="lazy" decoding="async" width="80" height="80">
+                    <div class="xp-meta">
+                        <div class="experience-heading"><a href="https://cs.pku.edu.cn/" target="_blank" rel="noopener">Peking University · School of Computer Science</a> <span>| Research Intern</span></div>
+                        <div class="experience-period"><b>2026.10 – Present</b> <span>| Remote &amp; On-site</span></div>
+                        <ul class="experience-details">
+                            <li>Research focus: World Models (JEPA-REG), Surgical Robotics, and 3D Printing.</li>
+                            <li>Mentored by Hao Tang (唐浩).</li>
+                        </ul>
+                    </div>
+                </li>
             </ul>
 
             <h2 id="awards">Selected Awards &amp; Honors</h2>
