@@ -2922,6 +2922,15 @@ body {
         transition: none;
     }
 }
+
+/* Publication figures extracted from the papers, December 2026. */
+.publication-media { aspect-ratio: auto; min-height: 0; padding: 0; background: #fff; cursor: zoom-in; }
+.publication-media img { display: block; width: 100%; height: auto; object-fit: contain; }
+.publication-media::after { display: none; }
+.main-content-area .paper-title { font-family: "Source Sans Pro", sans-serif; font-size: 1.08rem; line-height: 1.35; font-weight: 700; text-decoration: none; }
+.main-content-area a.paper-title:hover { color: var(--accent-color, #28628d) !important; }
+.main-content-area .paper-summary { margin: 0.65rem 0 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.55; }
+@media (max-width: 700px) { .publication-entry { grid-template-columns: 1fr; gap: 0.9rem; } .publication-media { max-width: 100%; } }
 </style>
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&amp;family=Permanent+Marker&amp;family=Source+Sans+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -2939,8 +2948,7 @@ body {
       "image": "https://mamingyu0829.github.io/21e9e42a8cd6f1148650b2add36bbc93.jpg",
       "sameAs": [
         "https://github.com/mamingyu0829",
-        "https://orcid.org/0009-0007-8014-0378",
-        "https://arxiv.org/a/mamingyu0829.html"
+        "https://orcid.org/0009-0007-8014-0378"
       ],
       "jobTitle": "M.S. Student",
       "affiliation": {
@@ -3007,9 +3015,7 @@ body {
                 <a class="profile-icon-link" href="#education" aria-label="Education" title="Education"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span class="profile-link-label">Education</span></a>
                 <a class="profile-icon-link profile-icon-link--scholar" href="#publications" aria-label="Publications" title="Publications"><i class="ai ai-google-scholar" aria-hidden="true"></i><span class="profile-link-label">Publications</span></a>
                 <a class="profile-icon-link" href="https://github.com/mamingyu0829" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span class="profile-link-label">GitHub</span></a>
-                <a class="profile-icon-link" href="#experience" aria-label="Research" title="Research"><i class="fas fa-book-open" aria-hidden="true"></i><span class="profile-link-label">Research</span></a>
                 <a class="profile-icon-link profile-icon-link--orcid" href="https://orcid.org/0009-0007-8014-0378" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i><span class="profile-link-label">ORCID</span></a>
-                <a class="profile-icon-link" href="https://arxiv.org/a/mamingyu0829.html" target="_blank" rel="noopener" aria-label="arXiv" title="arXiv"><i class="fas fa-archive" aria-hidden="true"></i><span class="profile-link-label">arXiv</span></a>
             </div>
         </aside>
 
@@ -3020,9 +3026,7 @@ body {
                     <a href="#news">News</a>
                     <a href="#publications">Publications</a>
                     <a href="#education">Education</a>
-                    <a href="#experience">Experience</a>
                     <a href="#awards">Awards</a>
-                    <a href="#projects">Projects</a>
                 </nav>
             </div>
             <header class="welcome-intro">
@@ -3038,17 +3042,62 @@ body {
 
             <h2 id="news">News</h2>
             <ul class="news-list">
-                <li><time datetime="2026">[2026]</time><span>🎉 Received the <b>National Scholarship</b> for outstanding academic performance and research development.</span></li>
-                <li><time datetime="2026-09">[2026/09]</time><span>Started M.S. study at the <b>Northwestern Polytechnical University</b>.</span></li>
-                <li><time datetime="2025-05-10">[2025/05/10]</time><span>🎉 Paper on bench-dragon motion-state simulation was accepted by <b>IPIIS 2025</b>.</span></li>
-                <li><time datetime="2025-10-25">[2025/10]</time><span>🎉 Paper on adaptive passivity-based synchronization was accepted for <b>CISC 2025</b>, held 25–26 October 2025.</span></li>
-                <li><time datetime="2026">[2026]</time><span>Paper on spatial sampling-based synchronization was accepted and published online in <b>CNSNS</b> in 2026.</span></li>
+                <li><time datetime="2026-12-01">[2026/12/01]</time><span><a href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener">CoRe</a>, our work on cooperative refresh games for visual manipulation, is available on arXiv.</span></li>
+                <li><time datetime="2026-11-23">[2026/11/23]</time><span>Received the <b>National First Prize</b> at the 19th Advanced Robot and Simulation Technology Competition as <b>team leader</b>.</span></li>
+                <li><time datetime="2026-11-18">[2026/11/18]</time><span>Our papers <a href="https://arxiv.org/abs/2611.24074" target="_blank" rel="noopener">SemPhys</a> and <a href="https://arxiv.org/abs/2611.24229" target="_blank" rel="noopener">ProbeShare</a> are available on arXiv.</span></li>
+                <li><time datetime="2026-09">[2026/09]</time><span>Started M.S. study at <b>Northwestern Polytechnical University</b>.</span></li>
+                <li><time datetime="2026">[2026]</time><span>Received the <b>National Scholarship</b>.</span></li>
+                <li><time datetime="2026">[2026]</time><span>Our spatial sampling-based synchronization paper was accepted and published online in <b>CNSNS</b>.</span></li>
+                <li><time datetime="2025">[2025]</time><span>Our adaptive passivity-based synchronization paper was accepted by <b>CISC 2025</b>.</span></li>
+                <li><time datetime="2025-05-10">[2025/05/10]</time><span>Our bench-dragon motion simulation paper was accepted by <b>IPIIS 2025</b>.</span></li>
             </ul>
 
             <h2 id="publications">Selected Publications</h2>
             <ul class="publication-list">
+<li class="publication-entry" id="paper-core">
+        <a class="publication-media" href="./core-cover.png" target="_blank" rel="noopener" aria-label="Enlarge the core paper figure"><img src="./core-cover.png" alt="CoRe Figures 1 and 4(a): cooperative refresh architecture and recorded robot motion with refresh decisions." loading="lazy" decoding="async"></a>
+        <div class="publication-content"><a class="paper-title" href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener">CoRe: Cooperative Refresh Games for Contact-Rich Visual Manipulation</a><span class="paper-authors"><b>Mingyu Ma</b>, Zejian Kang, Xiangru Huang, Wenzhong Li†</span><span class="paper-notes">† Corresponding author.</span><span class="paper-venue">arXiv preprint, 2026</span>
+        <div class="paper-actions"><a class="paper-action paper-action-arxiv" href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener"><i class="fas fa-archive" aria-hidden="true"></i> arXiv</a><a class="paper-action paper-action-pdf" href="https://arxiv.org/pdf/2612.01459" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-core"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div>
+        <p class="paper-summary">Learns the control value of joint observation refreshes over a persistent cache, coordinating visual updates for efficient contact-rich manipulation.</p><div class="bibtex-panel" id="bib-core" hidden><button class="copy-bib" type="button" aria-label="Copy core BibTeX">Copy</button><pre><code>@misc{core2026,
+  title={CoRe: Cooperative Refresh Games for Contact-Rich Visual Manipulation},
+  author={Ma, Mingyu and Kang, Zejian and Huang, Xiangru and Li, Wenzhong},
+  year={2026},
+  eprint={2612.01459},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.01459}
+}</code></pre></div></div>
+        </li>
+<li class="publication-entry" id="paper-semphys">
+        <a class="publication-media" href="./semphys-cover.png" target="_blank" rel="noopener" aria-label="Enlarge the semphys paper figure"><img src="./semphys-cover.png" alt="SemPhys Figure 1: generated motions, simulated executions, and real-world Unitree G1 motion sequences." loading="lazy" decoding="async"></a>
+        <div class="publication-content"><a class="paper-title" href="https://arxiv.org/abs/2611.24074" target="_blank" rel="noopener">SemPhys: Semantic-Physical Co-Learning for Humanoid Motion Generation via Differentiable World Models</a><span class="paper-authors">Zejian Kang, Yeqiang Wang, Zekai Chen, Boyang Shen, <b>Mingyu Ma</b>, Bingqian Wu, Fan Zhou, Jianjie Zhang, Chentao Shen, Wentao Yang, Rui Qian, Xiangru Huang†</span><span class="paper-notes">† Corresponding author.</span><span class="paper-venue">arXiv preprint, 2026</span>
+        <div class="paper-actions"><a class="paper-action paper-action-arxiv" href="https://arxiv.org/abs/2611.24074" target="_blank" rel="noopener"><i class="fas fa-archive" aria-hidden="true"></i> arXiv</a><a class="paper-action paper-action-pdf" href="https://arxiv.org/pdf/2611.24074" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-semphys"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div>
+        <p class="paper-summary">Adapts humanoid motion generators using semantic feedback from physically executed motions through a differentiable world model.</p><div class="bibtex-panel" id="bib-semphys" hidden><button class="copy-bib" type="button" aria-label="Copy semphys BibTeX">Copy</button><pre><code>@misc{semphys2026,
+  title={SemPhys: Semantic-Physical Co-Learning for Humanoid Motion Generation via Differentiable World Models},
+  author={Kang, Zejian and Wang, Yeqiang and Chen, Zekai and Shen, Boyang and Ma, Mingyu and Wu, Bingqian and Zhou, Fan and Zhang, Jianjie and Shen, Chentao and Yang, Wentao and Qian, Rui and Huang, Xiangru},
+  year={2026},
+  eprint={2611.24074},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.24074}
+}</code></pre></div></div>
+        </li>
+<li class="publication-entry" id="paper-probeshare">
+        <a class="publication-media" href="./probeshare-cover.png" target="_blank" rel="noopener" aria-label="Enlarge the probeshare paper figure"><img src="./probeshare-cover.png" alt="ProbeShare Figure 1: robot probe futures, candidate rollout sharing, and planning efficiency comparisons." loading="lazy" decoding="async"></a>
+        <div class="publication-content"><a class="paper-title" href="https://arxiv.org/abs/2611.24229" target="_blank" rel="noopener">ProbeShare: Probing a Few, Sharing Across Many for Fast World-Model Planning</a><span class="paper-authors">Zejian Kang*, Xiantao Lin*, Zekai Chen, Boyang Shen, <b>Mingyu Ma</b>, Shengwen Zheng, Chengtai Guo, Xiangru Huang†</span><span class="paper-notes">* Equal contribution. † Corresponding author.</span><span class="paper-venue">arXiv preprint, 2026</span>
+        <div class="paper-actions"><a class="paper-action paper-action-arxiv" href="https://arxiv.org/abs/2611.24229" target="_blank" rel="noopener"><i class="fas fa-archive" aria-hidden="true"></i> arXiv</a><a class="paper-action paper-action-pdf" href="https://arxiv.org/pdf/2611.24229" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-probeshare"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div>
+        <p class="paper-summary">Shares world-model responses from a few representative action probes across candidate trajectories to reduce visual-planning computation.</p><div class="bibtex-panel" id="bib-probeshare" hidden><button class="copy-bib" type="button" aria-label="Copy probeshare BibTeX">Copy</button><pre><code>@misc{probeshare2026,
+  title={ProbeShare: Probing a Few, Sharing Across Many for Fast World-Model Planning},
+  author={Kang, Zejian and Lin, Xiantao and Chen, Zekai and Shen, Boyang and Ma, Mingyu and Zheng, Shengwen and Guo, Chengtai and Huang, Xiangru},
+  year={2026},
+  eprint={2611.24229},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.24229}
+}</code></pre></div></div>
+        </li>
                 <li class="publication-entry">
-                    <a class="publication-media" href="https://doi.org/10.1016/j.cnsns.2026.109666" target="_blank" rel="noopener"><span class="venue-badge venue-badge--journal">CNSNS 2026</span><img src="./cnsns-01.png" alt="First page of the CNSNS paper"></a>
+                    <a class="publication-media" href="./cnsns-cover-v2.png" target="_blank" rel="noopener" aria-label="Enlarge paper figure"><img src="./cnsns-cover-v2.png" alt="CNSNS Figure 10: spatiotemporal chaotic surface and phase portrait" loading="lazy" decoding="async"></a>
                     <div class="publication-content"><span class="paper-title">Spatial Sampling-based Passivity and Synchronization of Multiweighted Coupled Reaction-diffusion Neural Networks</span><span class="paper-authors">Haodong Cui, Haoyun Tang, <b>Mingyu Ma</b>, Cheng Hu†, Tingting Shi</span><span class="paper-notes">† Corresponding author.</span><span class="paper-venue">Communications in Nonlinear Science and Numerical Simulation, 2026</span><div class="paper-actions"><a class="paper-action paper-action-doi" href="https://doi.org/10.1016/j.cnsns.2026.109666" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-spatial"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div><div class="bibtex-panel" id="bib-spatial" hidden><button class="copy-bib" type="button" aria-label="Copy spatial paper BibTeX"><i class="far fa-copy" aria-hidden="true"></i> Copy</button><pre><code>@article{cui2026spatial,
   title={Spatial Sampling-based Passivity and Synchronization of Multiweighted Coupled Reaction-diffusion Neural Networks},
   author={Cui, Haodong and Tang, Haoyun and Ma, Mingyu and Hu, Cheng and Shi, Tingting},
@@ -3058,8 +3107,8 @@ body {
 }</code></pre></div></div>
                 </li>
                 <li class="publication-entry">
-                    <a class="publication-media" href="mailto:mingyuma0829@163.com" target="_blank" rel="noopener"><span class="venue-badge venue-badge--conference">CISC 2025</span><img src="./cisc-1.png" alt="First page of the CISC paper"></a>
-                    <div class="publication-content"><span class="paper-title">Adaptive Passivity-based Synchronization of Spatiotemporal Neural Networks with Multi-weighted Coupling under Spatially Point Measurements</span><span class="paper-authors">Haoyun Tang, Haodong Cui, <b>Mingyu Ma</b>, Cheng Hu†, Tingting Shi</span><span class="paper-notes">† Corresponding author.</span><span class="paper-venue">Chinese Intelligent Systems Conference (CISC 2025), 25–26 October 2025</span><div class="paper-actions"><a class="paper-action paper-action-pdf" href="mailto:mingyuma0829@163.com"><i class="far fa-file-pdf" aria-hidden="true"></i> Acceptance</a><a class="paper-action paper-action-doi" href="https://doi.org/10.1007/978-981-95-6813-0_26" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-cisc"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div><div class="bibtex-panel" id="bib-cisc" hidden><button class="copy-bib" type="button" aria-label="Copy CISC paper BibTeX"><i class="far fa-copy" aria-hidden="true"></i> Copy</button><pre><code>@inproceedings{ma2025adaptive,
+                    <a class="publication-media" href="./cisc-cover-v2.png" target="_blank" rel="noopener" aria-label="Enlarge paper figure"><img src="./cisc-cover-v2.png" alt="CISC Figures 8 and 9: synchronization and uncontrolled versus controlled trajectories" loading="lazy" decoding="async"></a>
+                    <div class="publication-content"><span class="paper-title">Adaptive Passivity-based Synchronization of Spatiotemporal Neural Networks with Multi-weighted Coupling under Spatially Point Measurements</span><span class="paper-authors">Haoyun Tang, Haodong Cui, <b>Mingyu Ma</b>, Cheng Hu†, Tingting Shi</span><span class="paper-notes">† Corresponding author.</span><span class="paper-venue">Chinese Intelligent Systems Conference (CISC 2025), 25–26 October 2025</span><div class="paper-actions"><a class="paper-action paper-action-pdf" href="mailto:mingyuma0829@163.com"><i class="far fa-file-pdf" aria-hidden="true"></i> Request paper</a><a class="paper-action paper-action-doi" href="https://doi.org/10.1007/978-981-95-6813-0_26" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-cisc"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div><div class="bibtex-panel" id="bib-cisc" hidden><button class="copy-bib" type="button" aria-label="Copy CISC paper BibTeX"><i class="far fa-copy" aria-hidden="true"></i> Copy</button><pre><code>@inproceedings{ma2025adaptive,
   title={Adaptive Passivity-based Synchronization of Spatiotemporal Neural Networks with Multi-weighted Coupling under Spatially Point Measurements},
   author={Tang, Haoyun and Cui, Haodong and Ma, Mingyu and Hu, Cheng and Shi, Tingting},
   booktitle={Chinese Intelligent Systems Conference},
@@ -3067,8 +3116,8 @@ body {
 }</code></pre></div></div>
                 </li>
                 <li class="publication-entry">
-                    <a class="publication-media" href="mailto:mingyuma0829@163.com" target="_blank" rel="noopener"><span class="venue-badge venue-badge--conference">IPIIS 2025</span><img src="./ipiis-1.png" alt="First page of the IPIIS paper"></a>
-                    <div class="publication-content"><span class="paper-title">Research on Simulation of Multi-node Motion States of the Bench Dragon Based on Archimedean Spiral and ode45 Algorithm</span><span class="paper-authors">Shuzhi Liu, <b>Mingyu Ma</b>, Zhongyang Zhou</span><span class="paper-notes">Accepted 10 May 2025.</span><span class="paper-venue">International Conference on Image Processing and Intelligent Information Systems (IPIIS 2025), 3–4 May 2025</span><div class="paper-actions"><a class="paper-action paper-action-pdf" href="mailto:mingyuma0829@163.com"><i class="far fa-file-pdf" aria-hidden="true"></i> Acceptance</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-ipiis"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div><div class="bibtex-panel" id="bib-ipiis" hidden><button class="copy-bib" type="button" aria-label="Copy IPIIS paper BibTeX"><i class="far fa-copy" aria-hidden="true"></i> Copy</button><pre><code>@inproceedings{ma2025bench,
+                    <a class="publication-media" href="./ipiis-cover-v2.png" target="_blank" rel="noopener" aria-label="Enlarge paper figure"><img src="./ipiis-cover-v2.png" alt="IPIIS Figure 2 and Equation 7: bench-dragon node arrangement and spiral trajectory" loading="lazy" decoding="async"></a>
+                    <div class="publication-content"><span class="paper-title">Research on Simulation of Multi-node Motion States of the Bench Dragon Based on Archimedean Spiral and ode45 Algorithm</span><span class="paper-authors">Shuzhi Liu, <b>Mingyu Ma</b>, Zhongyang Zhou</span><span class="paper-notes">Accepted 10 May 2025.</span><span class="paper-venue">International Conference on Image Processing and Intelligent Information Systems (IPIIS 2025), 3–4 May 2025</span><div class="paper-actions"><a class="paper-action paper-action-pdf" href="mailto:mingyuma0829@163.com"><i class="far fa-file-pdf" aria-hidden="true"></i> Request paper</a><button class="paper-action bib-toggle" type="button" aria-expanded="false" aria-controls="bib-ipiis"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button></div><div class="bibtex-panel" id="bib-ipiis" hidden><button class="copy-bib" type="button" aria-label="Copy IPIIS paper BibTeX"><i class="far fa-copy" aria-hidden="true"></i> Copy</button><pre><code>@inproceedings{ma2025bench,
   title={Research on Simulation of Multi-node Motion States of the Bench Dragon Based on Archimedean Spiral and ode45 Algorithm},
   author={Liu, Shuzhi and Ma, Mingyu and Zhou, Zhongyang},
   booktitle={IPIIS 2025},
@@ -3080,17 +3129,12 @@ body {
             <h2 id="education">Education</h2>
             <ul class="xp-list">
                 <li class="xp-item"><img class="xp-logo xp-logo-school" src="https://www.nwpu.edu.cn/images/logo2.png" alt="Northwestern Polytechnical University" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Northwestern Polytechnical University</span><span class="xp-time">2026.09 – Present</span></div><div class="xp-sub"><span class="xp-role">M.S. Student</span><span class="xp-mentor">School of Mathematics and Statistics · Xi'an</span></div><div class="xp-desc">M.S. research focus: Game Theory, Reinforcement Learning, and Game Optimization.</div></div></li>
-                <li class="xp-item"><img class="xp-logo xp-logo-school" src="https://www.xju.edu.cn/images/xinjiangdaxuexiaohuicuti_00.jpg" alt="Xinjiang University" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Xinjiang University</span><span class="xp-time">Undergraduate study</span></div><div class="xp-sub"><span class="xp-role">Undergraduate Student</span><span class="xp-mentor">School of Mathematics and System Science · Xinjiang</span></div><div class="xp-desc">B.S. in Mathematics and Applied Mathematics. Outstanding Graduate. Academic standing: Top 5%.</div></div></li>
-            </ul>
-
-            <h2 id="experience">Research Experience</h2>
-            <ul class="xp-list">
-                <li class="xp-item"><img class="xp-logo xp-logo-square" src="./cnsns-01.png" alt="Game theory research" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Independent Mathematical Research</span><span class="xp-time">Current research</span></div><div class="xp-sub"><span class="xp-role">Student Researcher</span><span class="xp-mentor">China</span></div><div class="xp-desc">Studying strategic interaction, learning dynamics, and optimization models with applications to multi-agent systems and intelligent control.</div></div></li>
-                <li class="xp-item"><img class="xp-logo xp-logo-square" src="./cisc-1.png" alt="Reinforcement learning research" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Neural Network Synchronization Projects</span><span class="xp-time">Undergraduate research</span></div><div class="xp-sub"><span class="xp-role">Undergraduate Researcher</span><span class="xp-mentor">Xinjiang University</span></div><div class="xp-desc">Worked on passivity-based synchronization, spatial sampling, multi-weighted coupling, and mathematical modeling of complex systems.</div></div></li>
+                <li class="xp-item"><img class="xp-logo xp-logo-school" src="https://www.xju.edu.cn/images/xinjiangdaxuexiaohuicuti_00.jpg" alt="Xinjiang University" loading="lazy" decoding="async"><div class="xp-meta"><div class="xp-top"><span class="xp-org">Xinjiang University</span><span class="xp-time">Undergraduate study</span></div><div class="xp-sub"><span class="xp-role">Undergraduate Student</span><span class="xp-mentor">School of Mathematics and System Science · Xinjiang</span></div><div class="xp-desc">Outstanding Graduate. Academic standing: Top 5%.</div></div></li>
             </ul>
 
             <h2 id="awards">Selected Awards &amp; Honors</h2>
             <ul class="awards-list">
+                <li class="awards-item"><b>National First Prize</b>, 19th Advanced Robot and Simulation Technology Competition, 2026. <b>Team Leader</b> · Innovation and Entrepreneurship — Frontier Technology Challenge.</li>
                 <li class="awards-item"><b>National Scholarship</b>, Ministry of Education of the P.R.C., 2026</li>
                 <li class="awards-item"><b>National Silver Award</b>, China International College Students Innovation Competition (Internet+), 2023</li>
                 <li class="awards-item"><b>National Third Prize</b>, National College Student Mathematics Competition (Mathematics A), 2024</li>
@@ -3098,16 +3142,9 @@ body {
                 <li class="awards-item"><b>Provincial Special Prize</b>, China Undergraduate Mathematical Contest in Modeling, Xinjiang Division, 2024</li>
             </ul>
 
-            <h2 id="projects">Selected Projects</h2>
-            <ul class="project-list">
-                <li class="project-item"><div class="project-row"><div class="project-thumb"><a href="#publications"><img src="./cnsns-01.png" alt="Game optimization research project" loading="lazy" decoding="async" class="project-img-fixed"></a></div><div class="project-info"><p><span class="project-title">Game Optimization for Multi-agent Decision Making</span><span class="project-links-inline">[<a href="#publications">Research</a>]</span><span class="project-keywords"><i>Keywords: Game Theory, Optimization, Multi-agent Learning</i></span><span class="project-desc">Exploring optimization formulations and learning-based methods for strategic decision-making in multi-agent systems.</span></p></div></div></li>
-                <li class="project-item"><div class="project-row"><div class="project-thumb"><a href="#publications"><img src="./cisc-1.png" alt="Adaptive synchronization project" loading="lazy" decoding="async" class="project-img-fixed"></a></div><div class="project-info"><p><span class="project-title">Adaptive Synchronization of Complex Neural Networks</span><span class="project-links-inline">[<a href="#publications">Paper</a>]</span><span class="project-keywords"><i>Keywords: Passivity, Spatial Sampling, Complex Networks</i></span><span class="project-desc">Developed mathematical models for synchronization under spatially point measurements and multi-weighted coupling.</span></p></div></div></li>
-                <li class="project-item"><div class="project-row"><div class="project-thumb"><a href="#publications"><img src="./ipiis-1.png" alt="Bench dragon motion simulation project" loading="lazy" decoding="async" class="project-img-fixed"></a></div><div class="project-info"><p><span class="project-title">Bench Dragon Motion Simulation</span><span class="project-links-inline">[<a href="#publications">Paper</a>]</span><span class="project-keywords"><i>Keywords: Archimedean Spiral, ode45, Mathematical Modeling</i></span><span class="project-desc">Simulated multi-node motion states using an Archimedean spiral model and the ode45 numerical integration algorithm.</span></p></div></div></li>
-            </ul>
-
             <h2 id="hobbies">Hobbies &amp; Interests</h2>
             <p class="hobbies-text">Beyond research, I enjoy basketball, badminton, and swimming to relax, stay active, and maintain a balanced routine.</p>
-            <div id="footer"><div id="footer-text" style="float: none !important; text-align: center; margin-top: 30px; padding: 25px 0; border-top: 1px solid #e0e0e0; width: 100%;"><p style="color: #666; font-size: 0.9em; margin: 10px 0;">© 2026 Mingyu Ma | Last updated: October 2026</p><div id="page-stats" style="margin-top:12px; color:#666; font-size:0.95em;">This page has been viewed <span id="busuanzi_page_pv">Loading...</span> times. Total site visitors: <span id="busuanzi_site_uv">Loading...</span>. Today's site visitors: <span id="busuanzi_today_uv">Loading...</span>.</div></div></div>
+            <div id="footer"><div id="footer-text" style="float: none !important; text-align: center; margin-top: 30px; padding: 25px 0; border-top: 1px solid #e0e0e0; width: 100%;"><p style="color: #666; font-size: 0.9em; margin: 10px 0;">© 2026 Mingyu Ma | Last updated: December 2026</p><div id="page-stats" style="margin-top:12px; color:#666; font-size:0.95em;">This page has been viewed <span id="busuanzi_page_pv">Loading...</span> times. Total site visitors: <span id="busuanzi_site_uv">Loading...</span>. Today's site visitors: <span id="busuanzi_today_uv">Loading...</span>.</div></div></div>
         </div>
         </div>
     </div>
