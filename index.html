@@ -3343,6 +3343,7 @@ body {
 .pub-item > img:focus-visible, .bib-toggle:focus-visible, a:focus-visible { outline: 2px solid #0066cc; outline-offset: 4px; }
 .pub-meta .bib-toggle { appearance: none; padding: 0; margin: 0; border: 0; background: none; color: var(--ref-link); font: inherit; font-weight: 700; cursor: pointer; }
 .pub-meta .bib-toggle:hover { text-decoration: underline; }
+.pub-meta a[data-github-repo] { white-space: nowrap; }
 .bibtex-panel { margin-top: 12px; padding: 12px; border: 1px solid #e6e8ea; border-radius: 6px; background: #f8fafb; }
 .bibtex-panel[hidden] { display: none !important; }
 .bibtex-panel pre { overflow-x: auto; margin: 8px 0 0; font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -3416,7 +3417,7 @@ body {
 <img alt="CoRe Figures 1 and 4(a): cooperative refresh architecture and recorded robot motion with refresh decisions." data-fullsize="./core-cover.png" decoding="async" loading="lazy" role="link" src="./core-cover.png" tabindex="0" title="Open the full-size paper figure"/>
 <div class="pub-text">
 <div class="pub-title"><a href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener">CoRe: Cooperative Refresh Games for Contact-Rich Visual Manipulation</a></div>
-<div class="pub-meta"><b>Mingyu Ma</b>, Zejian Kang, Xiangru Huang, Wenzhong Li†<br><span class="pub-note">† Corresponding author.</span><br><i>arXiv preprint, 2026</i><br><a href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener">arXiv</a> / <a href="https://arxiv.org/pdf/2612.01459" target="_blank" rel="noopener">PDF</a> / <button aria-controls="bib-core" aria-expanded="false" class="bib-toggle" type="button">BibTeX</button></div>
+<div class="pub-meta"><b>Mingyu Ma</b>, Zejian Kang, Xiangru Huang, Wenzhong Li†<br><span class="pub-note">† Corresponding author.</span><br><i>arXiv preprint, 2026</i><br><a href="https://arxiv.org/abs/2612.01459" target="_blank" rel="noopener">arXiv</a> / <a href="https://arxiv.org/pdf/2612.01459" target="_blank" rel="noopener">PDF</a> / <a href="https://github.com/mamingyu0829/CORE-EAI" data-github-repo="mamingyu0829/CORE-EAI" target="_blank" rel="noopener">Code <span class="repo-stars" title="0 GitHub stars" aria-label="0 GitHub stars"><i class="fas fa-star" aria-hidden="true"></i><span class="repo-star-count">0</span></span></a> / <button aria-controls="bib-core" aria-expanded="false" class="bib-toggle" type="button">BibTeX</button></div>
 <p class="pub-tldr">Learns the control value of joint observation refreshes over a persistent cache, coordinating visual updates for efficient contact-rich manipulation.</p><div class="bibtex-panel" hidden="" id="bib-core"><button aria-label="Copy core BibTeX" class="copy-bib" type="button">Copy</button><pre><code>@misc{core2026,
   title={CoRe: Cooperative Refresh Games for Contact-Rich Visual Manipulation},
   author={Ma, Mingyu and Kang, Zejian and Huang, Xiangru and Li, Wenzhong},
@@ -3532,6 +3533,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('scroll', updateScroll, {passive: true});
   updateScroll();
+  document.querySelectorAll('.pub-meta a[data-github-repo]').forEach(async link => {
+    const badge = link.querySelector('.repo-stars');
+    try {
+      const response = await fetch('https://api.github.com/repos/' + link.dataset.githubRepo, {referrerPolicy: 'no-referrer'});
+      if (!response.ok) return;
+      const {stargazers_count: count} = await response.json();
+      if (!Number.isSafeInteger(count) || count < 0) return;
+      badge.querySelector('.repo-star-count').textContent = count;
+      badge.title = count + (count === 1 ? ' GitHub star' : ' GitHub stars');
+      badge.setAttribute('aria-label', badge.title);
+    } catch {
+      // Keep the published count when GitHub is unreachable.
+    }
+  });
   topButton.addEventListener('click', e => { e.preventDefault(); window.scrollTo({top: 0, behavior: reducedMotion ? 'auto' : 'smooth'}); });
   document.querySelectorAll('.bib-toggle').forEach(button => button.addEventListener('click', () => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
