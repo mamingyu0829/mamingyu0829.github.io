@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaGIC: Stair Climbing with a Loaded Quadruped</title><meta name="description" content="PaGIC learns from paired changes in joint commands to select swing trajectories for the same foothold. In MuJoCo, a quadruped carried a 0.5 kg parcel up 36 steps. With the Nimble search, enabling the learned correction cut the climb time by 16.38 s and reduced RMS jerk at the parcel center by 0.67%.">
+<link rel="stylesheet" href="pagic.css"></head>
+<body id="top"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 32" fill="none"><path d="M2 28H13V20H23V12H35" stroke="#136588" stroke-width="3.3"/><path d="M4 12L11.5 7.6 19 12v8l-7.5 4L4 20Z" transform="translate(-1 -6)" fill="#be5c26"/><path d="M3 6l7.5 4L18 6m-7.5 4v8" stroke="#fff" stroke-width="1.1"/></svg>PaGIC · Quadruped locomotion</div>
+<nav><a href="#results">Results</a><a class="lang" hreflang="zh-CN" href="index.zh.html">中文</a></nav></header>
+<main class="detail">
+<section class="hero"><p class="kicker">Scene 0 &nbsp; / &nbsp; MuJoCo simulation</p>
+<h1>PaGIC: Stair Climbing with a Loaded Quadruped</h1>
+<p>For a given foothold, which swing gets a quadruped upstairs quickly without jolting its load? PaGIC compares ways of reaching the same tread. In Scene 0, a quadruped carries a 0.5 kg parcel on its back with its arm folded. The replay covers 184 foot placements on 36 steps across three flights.</p>
+<div class="note-links"><a href="PaGIC-Scene0.mp4" download>Download video</a><a href="results.csv" download>Results CSV</a><a href="#method">Method ↓</a></div>
+<figure class="viewer" id="demo"><video id="run" controls playsinline preload="metadata" poster="poster.jpg" aria-label="A quadruped carries a parcel up a flight of stairs" src="PaGIC-Scene0.mp4"><a href="PaGIC-Scene0.mp4">Demo</a></video>
+<figcaption><div class="jumps" hidden><button type="button" data-start="0"><img src="chapter-1.jpg" width="464" height="262" alt=""><b>00:00</b>Flight 1</button><button type="button" data-start="33.52"><img src="chapter-2.jpg" width="464" height="262" alt=""><b>00:33</b>Flight 2</button><button type="button" data-start="65.56"><img src="chapter-3.jpg" width="464" height="262" alt=""><b>01:05</b>Flight 3</button><button type="button" data-start="93.84"><img src="chapter-4.jpg" width="464" height="262" alt=""><b>01:33</b>Final hold</button></div></figcaption></figure>
+<p class="hint" style="font-size:14px">Nimble with learned correction · 20× ascent · final two seconds at 1×. The full trajectory takes 1,878.64 s, including 368 s of holds.</p>
+</section>
+<section id="method"><h2>One foothold, several ways to reach it</h2>
+<p>PaGIC applies opposite perturbations to joint commands from the same starting state. The paired responses reveal how the robot moves when the command changes. A learned correction adjusts the candidate swings. The controller checks contact and scores each feasible motion using its intensity and duration.</p>
+
+<p>The controller scores individual steps. To see how the load travels over a whole climb, we measure changes in acceleration at both the base and the parcel center. Rotation can make these two points move differently.</p>
+</section>
+<section id="results"><h2>Does a steadier robot mean a steadier parcel?</h2>
+<p>Jerk measures how quickly acceleration changes. We compare three ways to score a swing on the same staircase. Nimble favors speed, Even gives more weight to costs accumulated over time, and Coupled emphasizes relative changes within a step. Both settings retain joint and foot tracking.</p>
+<div class="selector"><div class="switch" role="group" aria-label="Learned correction"><button type="button" data-mode="on" aria-pressed="true">Correction on</button><button type="button" data-mode="off" aria-pressed="false">Correction off</button></div><span class="hint">Green highlights the lowest value in each column.</span></div>
+<table><thead><tr><th scope="col">Search</th><th scope="col">Time (s)</th><th scope="col">Base jerk</th><th scope="col">Center jerk</th></tr></thead><tbody id="values"><tr><th scope="row">Nimble</th><td class="winner">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope="row">Even</th><td>1906.20</td><td class="winner">78.992</td><td>122.732</td></tr><tr><th scope="row">Coupled</th><td>1906.14</td><td>79.589</td><td class="winner">122.328</td></tr></tbody></table>
+<p class="hint">RMS jerk in m/s³ at a 20 ms difference interval. Each entry comes from one deterministic replay in the original environment.</p>
+<p id="finding" aria-live="polite">Nimble finishes fastest. Even has the lowest base jerk, yet Coupled has the lowest jerk at the parcel center. Coupled finishes just 0.06 s ahead of Even.</p>
+<p>Turning on the correction reduces jerk at the parcel center for all three searches. Coupled takes 4.74 s longer with the correction, while Nimble saves 16.38 s.</p>
+<div class="note-links"><a href="results.csv" download>Download all six runs (CSV)</a><a href="#demo">Watch the climb</a></div>
+</section></main>
+<script>
+const run = document.querySelector('#run'), starts = Array.from(document.querySelectorAll('[data-start]'));
+document.querySelector('.jumps').hidden = false;
+for (const button of starts) button.onclick=()=>{
+ if(run.getBoundingClientRect().top<0)run.scrollIntoView({block:"center"}); const play=()=>{run.currentTime=Number(button.dataset.start);run.play().catch(()=>{})};
+ if(run.readyState>0)play();else{run.addEventListener('loadedmetadata',play,{once:true});run.load()}
+};
+run.addEventListener('timeupdate',()=>{starts.forEach((b,i)=>b.setAttribute('aria-current',String(run.currentTime>=+b.dataset.start&&(!starts[i+1]||run.currentTime<+starts[i+1].dataset.start))))});
+const views={"on": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope=\"row\">Even</th><td>1906.20</td><td class=\"winner\">78.992</td><td>122.732</td></tr><tr><th scope=\"row\">Coupled</th><td>1906.14</td><td>79.589</td><td class=\"winner\">122.328</td></tr>", "Nimble finishes fastest. Even has the lowest base jerk, yet Coupled has the lowest jerk at the parcel center. Coupled finishes just 0.06 s ahead of Even."], "off": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1895.02</td><td>80.519</td><td>124.496</td></tr><tr><th scope=\"row\">Even</th><td>1914.10</td><td>79.906</td><td>124.298</td></tr><tr><th scope=\"row\">Coupled</th><td>1901.40</td><td class=\"winner\">79.092</td><td class=\"winner\">122.441</td></tr>", "Without the learned correction, Nimble remains fastest. Coupled has the lowest jerk at both the base and the parcel center. Comparing the two settings for Nimble isolates a 16.38 s time saving and a 0.67% reduction in parcel-center jerk."]};
+const buttons=document.querySelectorAll('[data-mode]');
+for(const b of buttons)b.onclick=()=>{
+ const [markup,comment]=views[b.dataset.mode];
+ document.querySelector('#values').innerHTML=markup;
+ document.querySelector('#finding').textContent=comment;
+ buttons.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+};
+</script>
+<footer><span>PaGIC · Scene 0 · MuJoCo 3.3.7</span><a href="#top">Back to top ↑</a></footer></body></html>

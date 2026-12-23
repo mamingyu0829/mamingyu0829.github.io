@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaGIC · 四足机器人载货上楼</title><meta name="description" content="PaGIC 从成对的关节指令扰动中学习如何修正摆腿轨迹，再为同一落脚点选择动作。四足机器人在 MuJoCo 中背载 0.5 千克货物，连续登上 36 级台阶。在 Nimble 搜索中，开启学习修正后用时减少 16.38 秒，货物中心均方根急动度降低 0.67%。">
+<link rel="stylesheet" href="pagic.css"></head>
+<body id="top"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 32" fill="none"><path d="M2 28H13V20H23V12H35" stroke="#136588" stroke-width="3.3"/><path d="M4 12L11.5 7.6 19 12v8l-7.5 4L4 20Z" transform="translate(-1 -6)" fill="#be5c26"/><path d="M3 6l7.5 4L18 6m-7.5 4v8" stroke="#fff" stroke-width="1.1"/></svg>PaGIC · 四足运动控制</div>
+<nav><a href="#results">实验结果</a><a class="lang" hreflang="en" href="index.html">English</a></nav></header>
+<main class="detail">
+<section class="hero"><p class="kicker">0 号场景 &nbsp; / &nbsp; MuJoCo 仿真</p>
+<h1>PaGIC · 四足机器人载货上楼</h1>
+<p>落脚点已经确定，怎样摆腿才能更快上楼、同时减少货物颠簸？PaGIC 比较到达同一踏面的不同轨迹。回放展示三段楼梯、36 级台阶和 184 次落脚。机械臂收拢，0.5 千克的货物固定在背部。</p>
+<div class="note-links"><a href="PaGIC-Scene0.mp4" download>下载视频</a><a href="results.csv" download>结果 CSV</a><a href="#method">方法 ↓</a></div>
+<figure class="viewer" id="demo"><video id="run" controls playsinline preload="metadata" poster="poster.jpg" aria-label="四足机器人背载货物通过第一段楼梯" src="PaGIC-Scene0.mp4"><a href="PaGIC-Scene0.mp4">完整视频</a></video>
+<figcaption><div class="jumps" hidden><button type="button" data-start="0"><img src="chapter-1.jpg" width="464" height="262" alt=""><b>00:00</b>第一段</button><button type="button" data-start="33.52"><img src="chapter-2.jpg" width="464" height="262" alt=""><b>00:33</b>第二段</button><button type="button" data-start="65.56"><img src="chapter-3.jpg" width="464" height="262" alt=""><b>01:05</b>第三段</button><button type="button" data-start="93.84"><img src="chapter-4.jpg" width="464" height="262" alt=""><b>01:33</b>停稳</button></div></figcaption></figure>
+<p class="hint" style="font-size:14px">Nimble 开启学习修正 · 上楼 20 倍速 · 最后两秒原速。轨迹实际用时 1,878.64 秒，包含 368 秒停稳时间。</p>
+</section>
+<section id="method"><h2>落脚点相同，摆腿方式不同</h2>
+<p>从同一状态出发，PaGIC 对关节指令施加方向相反的扰动，用成对响应学习如何修正摆腿轨迹。控制器检查足端接触，并结合运动强度和时长对可行动作评分。</p>
+
+<p>控制器给单步动作打分。为了看清货物在整段楼梯上受到的颠簸，我们分别测量机身和货物中心的加速度变化。机身转动时，这两处的运动可能不同。</p>
+</section>
+<section id="results"><h2>机身最稳，货物也最稳吗？</h2>
+<p>急动度衡量加速度变化的快慢。三种搜索在同一楼梯上给摆腿轨迹打分。Nimble 更看重速度，Even 更看重随时间累积的代价，Coupled 更看重单步内的相对变化。切换学习修正时，两组都保留关节和足端跟踪。</p>
+<div class="selector"><div class="switch" role="group" aria-label="学习修正"><button type="button" data-mode="on" aria-pressed="true">开启修正</button><button type="button" data-mode="off" aria-pressed="false">关闭修正</button></div><span class="hint">绿色表示该列最低值。</span></div>
+<table><thead><tr><th scope="col">搜索</th><th scope="col">用时 (秒)</th><th scope="col">机身急动度</th><th scope="col">货物中心急动度</th></tr></thead><tbody id="values"><tr><th scope="row">Nimble</th><td class="winner">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope="row">Even</th><td>1906.20</td><td class="winner">78.992</td><td>122.732</td></tr><tr><th scope="row">Coupled</th><td>1906.14</td><td>79.589</td><td class="winner">122.328</td></tr></tbody></table>
+<p class="hint">均方根急动度单位为 m/s³，差分间隔 20 毫秒。每个设置对应一次原环境中的确定性回放。</p>
+<p id="finding" aria-live="polite">Nimble 用时最短，Even 的机身急动度最低，Coupled 的货物中心急动度最低。Coupled 与 Even 的用时仅差 0.06 秒。</p>
+<p>开启学习修正后，三种搜索的货物中心急动度都下降了。同样开启修正，Coupled 多用 4.74 秒，Nimble 则少用 16.38 秒。</p>
+<div class="note-links"><a href="results.csv" download>下载六组结果（CSV）</a><a href="#demo">观看上楼过程</a></div>
+</section></main>
+<script>
+const run = document.querySelector('#run'), starts = Array.from(document.querySelectorAll('[data-start]'));
+document.querySelector('.jumps').hidden = false;
+for (const button of starts) button.onclick=()=>{
+ if(run.getBoundingClientRect().top<0)run.scrollIntoView({block:"center"}); const play=()=>{run.currentTime=Number(button.dataset.start);run.play().catch(()=>{})};
+ if(run.readyState>0)play();else{run.addEventListener('loadedmetadata',play,{once:true});run.load()}
+};
+run.addEventListener('timeupdate',()=>{starts.forEach((b,i)=>b.setAttribute('aria-current',String(run.currentTime>=+b.dataset.start&&(!starts[i+1]||run.currentTime<+starts[i+1].dataset.start))))});
+const views={"on": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope=\"row\">Even</th><td>1906.20</td><td class=\"winner\">78.992</td><td>122.732</td></tr><tr><th scope=\"row\">Coupled</th><td>1906.14</td><td>79.589</td><td class=\"winner\">122.328</td></tr>", "Nimble 用时最短，Even 的机身急动度最低，Coupled 的货物中心急动度最低。Coupled 与 Even 的用时仅差 0.06 秒。"], "off": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1895.02</td><td>80.519</td><td>124.496</td></tr><tr><th scope=\"row\">Even</th><td>1914.10</td><td>79.906</td><td>124.298</td></tr><tr><th scope=\"row\">Coupled</th><td>1901.40</td><td class=\"winner\">79.092</td><td class=\"winner\">122.441</td></tr>", "关闭学习修正后，Nimble 仍然最快，Coupled 的机身和货物中心急动度都最低。对比 Nimble 的两种设置，开启修正后用时减少 16.38 秒，货物中心急动度下降 0.67%。"]};
+const buttons=document.querySelectorAll('[data-mode]');
+for(const b of buttons)b.onclick=()=>{
+ const [markup,comment]=views[b.dataset.mode];
+ document.querySelector('#values').innerHTML=markup;
+ document.querySelector('#finding').textContent=comment;
+ buttons.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+};
+</script>
+<footer><span>PaGIC · 0 号场景 · MuJoCo 3.3.7</span><a href="#top">回到顶部 ↑</a></footer></body></html>
