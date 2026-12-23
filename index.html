@@ -3356,6 +3356,16 @@ body {
 /* The crest occupies the left square of the university's horizontal logo. */
 #collaboration-chen-feng .ref-logo { object-fit: cover; object-position: left center; padding: 4px 1px 4px 7px; }
 .top-nav-links { min-width: 0; }
+#project-pagic .project-thumb video {
+  height: auto; aspect-ratio: 16 / 9; border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15); background: #111;
+}
+.project-list .project-title a { color: inherit !important; }
+.project-list .project-title a:hover { text-decoration: underline; }
+#projects + .project-list .project-links-inline a { white-space: nowrap; }
+@media (max-width: 700px) {
+  #projects + .project-list .project-thumb { width: 100% !important; max-width: 420px !important; }
+}
 @media (max-width: 900px) { .top-nav-links { flex-wrap: nowrap !important; white-space: nowrap; width: 100%; justify-content: flex-start; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } * { transition: none !important; } }
 </style>
@@ -3374,7 +3384,7 @@ body {
 <li><a href="https://github.com/mamingyu0829" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a></li>
 <li><a href="https://orcid.org/0009-0007-8014-0378" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i><span>ORCID</span></a></li></ul></aside>
 <main class="main-content-area">
-<div class="top-nav"><a class="masthead-name" href="#biography">Mingyu Ma</a><nav class="top-nav-links" aria-label="Main navigation"><a href="#biography">About</a><a href="#news">News</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#skills">Skills</a></nav></div>
+<div class="top-nav"><a class="masthead-name" href="#biography">Mingyu Ma</a><nav class="top-nav-links" aria-label="Main navigation"><a href="#biography">About</a><a href="#news">News</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#skills">Skills</a></nav></div>
 <h2 id="biography">About Me</h2><p>I am an M.S. student at the <b>School of Mathematics and Statistics, Northwestern Polytechnical University</b>. My research interests include <b>Embodied AI</b>, <b>World Models</b>, <b>RSI</b>, <b>Game Theory</b>, <b>Reinforcement Learning</b>, and <b>Game Optimization</b>.</p>
 <p>I completed my undergraduate studies at the <b>School of Mathematics and System Science, Xinjiang University</b>, where I ranked in the top 5% academically and was recognized as an Outstanding Graduate.</p>
 <p>My research combines game theory, multi-agent systems, and models of practical problems. I explore strategic interaction games, information-transfer optimization, and dynamic optimization in multi-agent systems and real-world models, applying game-theoretic concepts to solve complex problems. My recent work focuses on world-model-driven embodied intelligence, including cooperative observation refresh, efficient planning, and humanoid motion generation, with an emphasis on computational efficiency, semantic alignment, and physical feasibility.</p>
@@ -3494,6 +3504,41 @@ body {
   url={https://hsetdata.com/index.php/ojs/article/view/1188}
 }</code></pre></div>
 </div></div></div>
+<h2 id="projects">🚀 Projects</h2>
+<ul class="project-list">
+<li class="project-item" id="evigrasp" lang="en" style="scroll-margin-top:90px">
+  <div class="project-row">
+    <div class="project-thumb" style="max-width:100% !important">
+      <a href="./evigrasp/media/delivery.mp4" target="_blank" rel="noopener" aria-label="Continuous simulation of upstairs delivery at 6× speed">
+        <video class="project-img-fixed" src="./evigrasp/media/preview.mp4" poster="./evigrasp/media/preview.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Continuous simulation of upstairs delivery at 6× speed"></video>
+      </a>
+    </div>
+    <div class="project-info" style="min-width:0">
+      <p style="margin:0">
+        <span class="project-title">EviGrasp · Active QR Scanning for Quadruped Delivery</span>
+        <span class="project-links-inline" style="display:block;margin:2px 0 0;white-space:normal">[<a href="./evigrasp/media/delivery.mp4" target="_blank" rel="noopener">Demo</a>] [<a href="./evigrasp/index.html#reroute" target="_blank" rel="noopener">Rerouting</a>] [<a href="./evigrasp/index.html" target="_blank" rel="noopener">Project</a>] [<a href="./evigrasp/objects.html" target="_blank" rel="noopener">3D Objects</a>]</span>
+        <span class="project-keywords"><i>Keywords · MuJoCo, Mobile Manipulation, Active Perception, Grasp Planning</i></span>
+        <span class="project-desc">A simulated quadruped scans, stows and delivers parcels upstairs. EviGrasp shares missed scans across plans with identical actions so far. In a separate test with one of eight plans logged per site and grip height, it lowered the delivery Brier score from <strong>0.229 to 0.206</strong> and saved <strong>0.17 scans per pickup</strong> versus direct prediction. <small style="white-space:nowrap">(6× speed)</small></span>
+      </p>
+    </div>
+  </div>
+</li>
+<li class="project-item" id="project-pagic" lang="en" style="scroll-margin-top:90px">
+  <div class="project-row">
+    <div class="project-thumb" style="max-width:100% !important">
+      <video class="project-img-fixed" src="./pagic/preview.mp4" poster="./pagic/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A quadruped carries a parcel up a flight of stairs in MuJoCo"></video>
+    </div>
+    <div class="project-info">
+      <p>
+        <span class="project-title"><a href="./pagic/index.html" target="_blank" rel="noopener">PaGIC: Stair Climbing with a Loaded Quadruped</a></span>
+        <span class="project-links-inline" style="display:block;margin:2px 0 0;white-space:normal">[<a href="./pagic/PaGIC-Scene0.mp4" target="_blank" rel="noopener">Demo</a>] [<a href="./pagic/index.html" target="_blank" rel="noopener">Website</a>] [<a href="./pagic/index.html#results" target="_blank" rel="noopener">Results</a>]</span>
+        <span class="project-keywords"><i>Keywords · Quadruped locomotion, residual learning, trajectory selection, payload stability, MuJoCo</i></span>
+        <span class="project-desc">PaGIC learns from paired changes in joint commands to choose a swing trajectory for the same foothold. In MuJoCo Scene 0, a quadruped carried a 0.5 kg parcel up 36 steps. With Nimble search, the learned correction cut climb time by <strong>16.38 s</strong> and reduced RMS jerk at the parcel center by <strong>0.67%</strong>. <small>(20× ascent, final 2 s at 1×.)</small></span>
+      </p>
+    </div>
+  </div>
+</li>
+</ul>
 <h2 id="awards">🏆 Awards</h2><ul class="awards-list">
 <li class="awards-item"><b>National First Prize</b>, 19th Advanced Robot and Simulation Technology Competition, 2026. <b>Team Leader</b> · Innovation and Entrepreneurship — Frontier Technology Challenge.</li>
 <li class="awards-item"><b>National Scholarship</b>, Ministry of Education of the P.R.C., 2026</li>
