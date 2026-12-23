@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EviGrasp · 从漏读中学习配送抓取</title>
+<meta name="description" content="包裹抓得很稳，手指却可能挡住二维码。EviGrasp 在夹爪闭合前就选好抓点，并规划第一次读码失败后怎么翻转包裹、靠近相机。"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="project.css"></head>
+<body>
+<header><div class="wrap top"><a class="brand" href="../index.html#evigrasp" title="返回主页项目栏"><img width="36" height="36" src="mark.svg" alt="">EviGrasp</a>
+<nav><a href="#demos">演示</a><a href="#method">方法</a><a href="#results">结果</a><a class="lang" id="lang" href="index.html" lang="en">English</a></nav></div></header>
+<main>
+<section class="wrap hero" id="demos">
+<div class="lead"><p class="eyebrow">四足机器人配送 &nbsp; / &nbsp; MuJoCo 仿真</p><h1>从<em>扫码漏读</em>中学习，<br>在抓取前选好位置</h1><p class="intro">包裹抓得很稳，手指却可能挡住二维码。EviGrasp 在夹爪闭合前就选好抓点，并规划第一次读码失败后怎么翻转包裹、靠近相机。</p>
+<div class="ctas"><a href="#results">实验结果 <span>↓</span></a><a href="objects.html" target="_blank" rel="noopener">三维物品 <span>↗</span></a></div></div>
+<figure class="player">
+<div class="stage"><video controls playsinline muted preload="metadata" src="media/delivery.mp4" poster="media/delivery.jpg" id="video" aria-label="机械臂扫码核对 80 克包裹，装入背舱后收臂。机器狗上楼，再将同一包裹放到 E10-200G 门外交接台。"></video></div>
+<div class="switch" aria-label="选择视频"><a href="#delivery" data-clip="delivery" aria-current="true"><img src="media/delivery.jpg" alt=""><span>直送<small>6 倍速 · 0:40</small></span></a><a href="#reroute" data-clip="reroute" aria-current="false"><img src="media/reroute.jpg" alt=""><span>途中改址<small>6 倍速 · 0:42</small></span></a><a href="#bag" data-clip="bag" aria-current="false"><img src="media/bag.jpg" alt=""><span>外卖袋<small>原速 · 0:29</small></span></a><a href="#case" data-clip="case" aria-current="false"><img src="media/case.jpg" alt=""><span>手提箱<small>原速 · 0:37</small></span></a></div>
+<figcaption aria-live="polite"><span id="description">机械臂扫码核对 80 克包裹，装入背舱后收臂。机器狗上楼，再将同一包裹放到 E10-200G 门外交接台。</span> <a id="clipfile" href="media/delivery.mp4" download>下载 ↓</a><small id="condition">无轮四足联演使用机身跟踪辅助，抓点固定上移 8 毫米。抓点选择算法另用轮足平台在平地评测。</small></figcaption>
+</figure></section>
+<div class="band"><section class="wrap block" id="method">
+<div><p class="eyebrow">01 &nbsp; / &nbsp; 抓点与可见性</p><h2>抓点上移 8 毫米，露出二维码</h2>
+<p>机器人事先不知道标签贴在哪一面。在 16 个测试位置，抓点上移 8 毫米，顶面标签首次近看就读出的数量从 8 个增至 16 个。原抓点需要后续重试才能读出其余 8 个。</p>
+</div>
+<figure><div class="pair"><a href="media/h0.png" target="_blank" rel="noopener"><div><img src="media/h0.png" alt="仿真相机画面，抓点偏移 0 mm"></div><footer><span>0 mm</span><strong>8/16</strong></footer></a><a href="media/h8.png" target="_blank" rel="noopener"><div><img src="media/h8.png" alt="仿真相机画面，抓点偏移 8 mm"></div><footer><span>+8 mm</span><strong>16/16</strong></footer></a></div><figcaption>数字为首次近看就读出二维码的位置数。两图用新纸箱材质回放同一位置的两次抓取。</figcaption></figure>
+</section></div>
+<section class="wrap block" id="results">
+<div><p class="eyebrow">02 &nbsp; / &nbsp; 从有限记录中学习</p><h2>一次漏读能更新八种方案</h2>
+<p>三次重试，每次可选常规或近看，共有八种方案。同一抓取高度下，八种方案的第一次扫码画面相同。这一眼没读到码，八种方案都需要再看。只有从抓取到读码成功的动作始终相同，方案之间才能共享送达结果。</p>
+<p>EviGrasp 在三个抓取高度下各比较八种重试方案，按预计送达概率减去预期扫码成本后的得分选择抓点。</p>
+<a class="ref" href="scans.csv" download>下载数据 ↓</a></div>
+<figure class="study">
+<div class="selector"><span>每个位置和高度记录的方案数</span><div role="group" aria-label="方案数"><button type="button" data-k="1" aria-pressed="true">1</button><button type="button" data-k="2" aria-pressed="false">2</button><button type="button" data-k="4" aria-pressed="false">4</button><button type="button" data-k="8" aria-pressed="false">8</button></div></div>
+<table><thead><tr><th scope="col">指标</th><th scope="col">直接预测</th><th scope="col">EviGrasp</th></tr></thead><tbody><tr><th scope="row">Brier 分数 ↓</th><td>0.229</td><td>0.206</td></tr><tr><th scope="row">每件扫码次数 ↓</th><td>2.142</td><td>1.975</td></tr><tr><th scope="row">送达率 ↑</th><td>70.6%</td><td>71.6%</td></tr></tbody></table>
+<p id="note" aria-live="polite">只记录一种方案时，EviGrasp 每次取件平均少扫 0.167 次。送达率相差 +1.02 个百分点，95% 区间为 −1.81 至 +3.63。</p><figcaption>Brier 分数衡量送达概率预测的均方误差。两种方法使用相同的 16 个测试位置，取 512 次训练记录抽样的平均结果。</figcaption></figure></section>
+<div class="band"><section class="wrap block" id="loads">
+<div><p class="eyebrow">03 &nbsp; / &nbsp; 驻停装舱 · 640 克</p><h2>起吊前就移动抓点</h2>
+<p>换抓能救回袋子，但餐盒可能早已倾斜超限。在独立装舱试验中，机械臂根据袋子静置时的倾角，起吊前先沿提带移动抓点。96 次试验中，餐盒保护数从腕部触发换抓的 47 个增至 92 个。再调整提起动作，多保护 3 个。</p>
+<a class="ref" href="trays.csv" download>下载数据 ↓</a></div>
+<figure class="bars"><h3>装舱过程中受到保护的餐盒数</h3><div class="bar b0"><span>腕部触发换抓</span><div><i style="width:48.9583%"></i></div><b>47<small>/96</small></b></div><div class="bar b1"><span>居中抓取</span><div><i style="width:48.9583%"></i></div><b>47<small>/96</small></b></div><div class="bar b2"><span>仅调整动作</span><div><i style="width:50.0000%"></i></div><b>48<small>/96</small></b></div><div class="bar b3"><span>仅移动抓点</span><div><i style="width:95.8333%"></i></div><b>92<small>/96</small></b></div><div class="bar b4"><span>移动抓点并调整动作</span><div><i style="width:98.9583%"></i></div><b>95<small>/96</small></b></div>
+<figcaption>每种控制器在 24 个位置各测 4 个重心偏移。保护达标要求成功装舱、全程倾角不超过 15°、最终位移不超过 10 毫米，且无支撑时失去夹持不能持续 0.1 秒或更久。</figcaption></figure>
+</section></div>
+</main>
+<footer class="wrap bottom"><a href="../index.html#evigrasp">← 返回主页项目栏</a><a href="#demos">返回演示 ↑</a></footer>
+<script type="application/json" id="data">{"clips": [["delivery", "直送", "6 倍速 · 0:40", "机械臂扫码核对 80 克包裹，装入背舱后收臂。机器狗上楼，再将同一包裹放到 E10-200G 门外交接台。", "无轮四足联演使用机身跟踪辅助，抓点固定上移 8 毫米。抓点选择算法另用轮足平台在平地评测。"], ["reroute", "途中改址", "6 倍速 · 0:42", "视频第 32.5 秒触发预设改址，机器狗从当前位置重新规划，将同一件 80 克包裹放到二楼阅览区长桌。", "无轮四足联演使用机身跟踪辅助，抓点固定上移 8 毫米。抓点选择算法另用轮足平台在平地评测。"], ["bag", "外卖袋", "原速 · 0:29", "640 克外卖袋向偏重一侧倾斜。起吊前，夹爪沿提带移动 16 毫米。左右镜头同步展示这次装舱。", "驻停装载试验，按存档姿态使用新材质回放。"], ["case", "手提箱", "原速 · 0:37", "640 克手提箱在试提时倾斜。机械臂把箱子放回桌上，沿把手移动 20.4 毫米，再次提起并装入背舱。", "驻停装载试验，按存档姿态使用新材质回放。"]], "sparse": {"1": [["0.229", "2.142", "70.6%"], ["0.206", "1.975", "71.6%"]], "2": [["0.218", "2.132", "71.2%"], ["0.201", "1.933", "71.5%"]], "4": [["0.212", "2.081", "71.8%"], ["0.198", "1.933", "70.9%"]], "8": [["0.215", "1.938", "71.9%"], ["0.197", "1.938", "71.9%"]]}, "notes": {"1": "只记录一种方案时，EviGrasp 每次取件平均少扫 0.167 次。送达率相差 +1.02 个百分点，95% 区间为 −1.81 至 +3.63。", "2": "记录两种方案时，平均扫码次数从 2.132 降至 1.933，两种方法的送达率接近。", "4": "记录四种方案时，预测误差和扫码次数仍更低，观测到的送达率低 0.9 个百分点。", "8": "记录全部方案时，两种方法的扫码次数和送达率相同。预测误差仍有差别，来自估计时的平滑处理。"}}</script><script src="project.js"></script></body></html>

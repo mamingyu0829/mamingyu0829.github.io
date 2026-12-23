@@ -1,0 +1,9 @@
+plans_per_site_height,method,delivery_brier,scans_per_pickup,delivered_pct
+1,Direct return,0.229,2.142,70.6
+1,EviGrasp,0.206,1.975,71.6
+2,Direct return,0.218,2.132,71.2
+2,EviGrasp,0.201,1.933,71.5
+4,Direct return,0.212,2.081,71.8
+4,EviGrasp,0.198,1.933,70.9
+8,Direct return,0.215,1.938,71.9
+8,EviGrasp,0.197,1.938,71.9

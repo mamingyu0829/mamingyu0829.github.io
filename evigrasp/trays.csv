@@ -1,0 +1,6 @@
+controller,bag_g,trials,protected_12mm_of_48,protected_30mm_of_48,protected_interior_of_48,protected_far_of_48,stowed,protected,probe_over_15deg,reached_probe
+Wrist-triggered regrasp,640,96,47,0,24,23,82,47,43,96
+Centered grip,640,96,47,0,24,23,50,47,43,96
+Motion only,640,96,48,0,24,24,49,48,47,96
+Grip shift only,640,96,48,44,48,44,92,92,0,95
+Grip shift + motion,640,96,48,47,48,47,95,95,0,95
