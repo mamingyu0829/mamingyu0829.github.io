@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StairMimic: Learning Payload-Stable Quadruped Stair Climbing with a Differentiable World Model</title><meta name="description" content="StairMimic 在可微世界模型上学习摆腿修正。在 MuJoCo 的 0 号场景中，四足机器人载重 0.5 千克登上 36 级台阶。采用 Nimble 搜索时，开启反馈节省 16.38 秒，货物中心均方根急动度降低 0.67%（差分间隔 20 毫秒）。">
+<link rel="stylesheet" href="stairmimic.css"></head>
+<body id="top"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 32" fill="none"><path d="M2 28H13V20H23V12H35" stroke="#136588" stroke-width="3.3"/><path d="M4 12L11.5 7.6 19 12v8l-7.5 4L4 20Z" transform="translate(-1 -6)" fill="#be5c26"/><path d="M3 6l7.5 4L18 6m-7.5 4v8" stroke="#fff" stroke-width="1.1"/></svg>StairMimic · 四足运动控制</div>
+<nav><a href="#results">实验结果</a><a class="lang" hreflang="en" href="index.html">English</a></nav></header>
+<main class="detail">
+<section class="hero"><p class="kicker">0 号场景 &nbsp; / &nbsp; MuJoCo 仿真</p>
+<h1 lang="en">StairMimic: Learning Payload-Stable Quadruped Stair Climbing with a Differentiable World Model</h1>
+<p>两次上楼用时仅差 0.06 秒。按 20 毫秒间隔测量，Coupled 的机身急动度比 Even 高 0.76%，货箱内每一点的急动度却都更低。</p>
+<p class="route">视频展示三种搜索中用时最短的 Nimble。无轮四足机器人收拢机械臂，背载 0.5 千克货物，经过三段楼梯、36 级台阶，共落脚 184 次。</p>
+<div class="note-links"><a href="StairMimic-Scene0.mp4" download>下载视频</a><a href="results.csv" download>结果 CSV</a><a href="#method">方法 ↓</a></div>
+<figure class="viewer" id="demo"><video id="run" controls playsinline preload="metadata" poster="poster.jpg" aria-label="仿真中的无轮四足机器人背载货物登上楼梯。" src="StairMimic-Scene0.mp4"><a href="StairMimic-Scene0.mp4">完整视频</a></video>
+<figcaption><div class="jumps" hidden><button type="button" data-start="0"><img src="chapter-1.jpg" width="464" height="262" alt=""><b>00:00</b>第一段</button><button type="button" data-start="33.52"><img src="chapter-2.jpg" width="464" height="262" alt=""><b>00:33</b>第二段</button><button type="button" data-start="65.56"><img src="chapter-3.jpg" width="464" height="262" alt=""><b>01:05</b>第三段</button><button type="button" data-start="93.84"><img src="chapter-4.jpg" width="464" height="262" alt=""><b>01:33</b>停稳</button></div></figcaption></figure>
+<p class="hint" style="font-size:14px">Nimble 开启学习修正 · 上楼 20 倍速 · 最后两秒原速。轨迹实际用时 1,878.64 秒，包含 368 秒停稳时间。</p>
+</section>
+<section id="method"><h2>落脚点相同，摆腿方式不同</h2>
+<p>StairMimic 为同一落脚点选择摆腿轨迹。它从同一状态出发，给关节指令施加方向相反的扰动，用成对响应拟合局部可微世界模型，再通过 16 步（320 毫秒）的反向传播学习残差反馈。</p>
+<p>测试时，控制器修正关节目标，检查接触和物理可行性，再按机身运动、跟踪误差和时长选择动作。货物急动度由回放轨迹计算。</p>
+
+<p>在另外一项覆盖 12 个踏面的局部测试中，StairMimic 先选定摆腿轨迹，再将目标踏面抬高 4 毫米。对照组关闭学习反馈，在踏面抬高后再选最优动作。汇总 12 个踏面，StairMimic 的机身均方根急动度比对照低 1.57%。</p>
+</section>
+<section id="results"><h2>机身最稳，货物也最稳吗？</h2>
+<p>急动度衡量加速度变化的快慢。三种搜索在同一楼梯上给摆腿轨迹打分。Nimble 更看重速度，Even 更看重随时间累积的代价，Coupled 更看重单步内的相对变化。切换学习修正时，两组都保留关节和足端跟踪。</p>
+<div class="selector"><div class="switch" role="group" aria-label="学习修正"><button type="button" data-mode="on" aria-pressed="true">开启修正</button><button type="button" data-mode="off" aria-pressed="false">关闭修正</button></div><span class="hint">绿色表示该列最低值。</span></div>
+<table><thead><tr><th scope="col">搜索</th><th scope="col">用时 (秒)</th><th scope="col">机身急动度</th><th scope="col">货物中心急动度</th></tr></thead><tbody id="values"><tr><th scope="row">Nimble</th><td class="winner">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope="row">Even</th><td>1906.20</td><td class="winner">78.992</td><td>122.732</td></tr><tr><th scope="row">Coupled</th><td>1906.14</td><td>79.589</td><td class="winner">122.328</td></tr></tbody></table>
+<p class="hint">均方根急动度单位为 m/s³，差分间隔 20 毫秒。每个设置对应一次原环境中的确定性回放。</p>
+<p id="finding" aria-live="polite">Nimble 用时最短，Even 的机身急动度最低，Coupled 的货物中心急动度最低。Coupled 与 Even 的用时仅差 0.06 秒。</p>
+<p>开启反馈后，三种搜索的货物中心急动度都下降了。Coupled 多用 4.74 秒，且货箱一个下角的急动度升高 0.012%。Nimble 则少用 16.38 秒。</p>
+<div class="note-links"><a href="results.csv" download>下载六组结果（CSV）</a><a href="#demo">观看上楼过程</a></div>
+</section></main>
+<script>
+const run = document.querySelector('#run'), starts = Array.from(document.querySelectorAll('[data-start]'));
+document.querySelector('.jumps').hidden = false;
+for (const button of starts) button.onclick=()=>{
+  if(run.getBoundingClientRect().top<0)run.scrollIntoView({block:"center"}); const play=()=>{run.currentTime=Number(button.dataset.start);run.play().catch(()=>{})};
+  if(run.readyState>0)play();else{run.addEventListener('loadedmetadata',play,{once:true});run.load()}
+};
+run.addEventListener('timeupdate',()=>{starts.forEach((b,i)=>b.setAttribute('aria-current',String(run.currentTime>=+b.dataset.start&&(!starts[i+1]||run.currentTime<+starts[i+1].dataset.start))))});
+const views={"on": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope=\"row\">Even</th><td>1906.20</td><td class=\"winner\">78.992</td><td>122.732</td></tr><tr><th scope=\"row\">Coupled</th><td>1906.14</td><td>79.589</td><td class=\"winner\">122.328</td></tr>", "Nimble 用时最短，Even 的机身急动度最低，Coupled 的货物中心急动度最低。Coupled 与 Even 的用时仅差 0.06 秒。"], "off": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1895.02</td><td>80.519</td><td>124.496</td></tr><tr><th scope=\"row\">Even</th><td>1914.10</td><td>79.906</td><td>124.298</td></tr><tr><th scope=\"row\">Coupled</th><td>1901.40</td><td class=\"winner\">79.092</td><td class=\"winner\">122.441</td></tr>", "关闭学习修正后，Nimble 仍然最快，Coupled 的机身和货物中心急动度都最低。对比 Nimble 的两种设置，开启修正后用时减少 16.38 秒，货物中心急动度下降 0.67%。"]};
+const buttons=document.querySelectorAll('[data-mode]');
+for(const b of buttons)b.onclick=()=>{
+  const [markup,comment]=views[b.dataset.mode];
+  document.querySelector('#values').innerHTML=markup;
+  document.querySelector('#finding').textContent=comment;
+  buttons.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+};
+</script>
+<footer><span>StairMimic · 0 号场景 · MuJoCo 3.3.7</span><a href="#top">回到顶部 ↑</a></footer></body></html>

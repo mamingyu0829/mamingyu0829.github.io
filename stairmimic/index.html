@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StairMimic: Learning Payload-Stable Quadruped Stair Climbing with a Differentiable World Model</title><meta name="description" content="StairMimic learns swing corrections through a differentiable world model. In MuJoCo Scene 0, a quadruped carried 0.5 kg up 36 steps. With Nimble search, feedback saved 16.38 s and reduced parcel-center RMS jerk by 0.67% at 20 ms spacing.">
+<link rel="stylesheet" href="stairmimic.css"></head>
+<body id="top"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 38 32" fill="none"><path d="M2 28H13V20H23V12H35" stroke="#136588" stroke-width="3.3"/><path d="M4 12L11.5 7.6 19 12v8l-7.5 4L4 20Z" transform="translate(-1 -6)" fill="#be5c26"/><path d="M3 6l7.5 4L18 6m-7.5 4v8" stroke="#fff" stroke-width="1.1"/></svg>StairMimic · Quadruped locomotion</div>
+<nav><a href="#results">Results</a><a class="lang" hreflang="zh-CN" href="index.zh.html">中文</a></nav></header>
+<main class="detail">
+<section class="hero"><p class="kicker">Scene 0 &nbsp; / &nbsp; MuJoCo simulation</p>
+<h1 lang="en">StairMimic: Learning Payload-Stable Quadruped Stair Climbing with a Differentiable World Model</h1>
+<p>Two climbs finished 0.06 s apart. At 20 ms spacing, Coupled had 0.76% higher base jerk than Even, yet lower jerk everywhere in the parcel.</p>
+<p class="route">The replay shows Nimble, the fastest of the three searches. A wheelless quadruped with its arm folded carries a 0.5 kg parcel across three flights, 36 steps and 184 foot placements.</p>
+<div class="note-links"><a href="StairMimic-Scene0.mp4" download>Download video</a><a href="results.csv" download>Results CSV</a><a href="#method">Method ↓</a></div>
+<figure class="viewer" id="demo"><video id="run" controls playsinline preload="metadata" poster="poster.jpg" aria-label="A simulated quadruped carries a parcel upstairs on four legs." src="StairMimic-Scene0.mp4"><a href="StairMimic-Scene0.mp4">Demo</a></video>
+<figcaption><div class="jumps" hidden><button type="button" data-start="0"><img src="chapter-1.jpg" width="464" height="262" alt=""><b>00:00</b>Flight 1</button><button type="button" data-start="33.52"><img src="chapter-2.jpg" width="464" height="262" alt=""><b>00:33</b>Flight 2</button><button type="button" data-start="65.56"><img src="chapter-3.jpg" width="464" height="262" alt=""><b>01:05</b>Flight 3</button><button type="button" data-start="93.84"><img src="chapter-4.jpg" width="464" height="262" alt=""><b>01:33</b>Final hold</button></div></figcaption></figure>
+<p class="hint" style="font-size:14px">Nimble with learned correction · 20× ascent · final two seconds at 1×. The full trajectory takes 1,878.64 s, including 368 s of holds.</p>
+</section>
+<section id="method"><h2>One foothold, several ways to reach it</h2>
+<p>StairMimic selects a swing for a fixed foothold. It fits a local differentiable world model to the responses from paired, opposite perturbations of joint commands at the same state. It learns residual feedback by backpropagating through 16 model steps (320 ms).</p>
+<p>At test time, the controller corrects joint targets, checks contact and physical feasibility, and ranks swings by body motion, tracking error and duration. We measure parcel jerk after replay.</p>
+
+<p>In a separate test on 12 treads, StairMimic chose a swing before the target tread rose by 4 mm. Pooled base RMS jerk was 1.57% lower than for a selector that could choose the best swing without learned feedback after the change.</p>
+</section>
+<section id="results"><h2>Does a steadier robot mean a steadier parcel?</h2>
+<p>Jerk measures how quickly acceleration changes. We compare three ways to score a swing on the same staircase. Nimble favors speed, Even gives more weight to costs accumulated over time, and Coupled emphasizes relative changes within a step. Both settings retain joint and foot tracking.</p>
+<div class="selector"><div class="switch" role="group" aria-label="Learned correction"><button type="button" data-mode="on" aria-pressed="true">Correction on</button><button type="button" data-mode="off" aria-pressed="false">Correction off</button></div><span class="hint">Green highlights the lowest value in each column.</span></div>
+<table><thead><tr><th scope="col">Search</th><th scope="col">Time (s)</th><th scope="col">Base jerk</th><th scope="col">Center jerk</th></tr></thead><tbody id="values"><tr><th scope="row">Nimble</th><td class="winner">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope="row">Even</th><td>1906.20</td><td class="winner">78.992</td><td>122.732</td></tr><tr><th scope="row">Coupled</th><td>1906.14</td><td>79.589</td><td class="winner">122.328</td></tr></tbody></table>
+<p class="hint">RMS jerk in m/s³ at a 20 ms difference interval. Each entry comes from one deterministic replay in the original environment.</p>
+<p id="finding" aria-live="polite">Nimble finishes fastest. Even has the lowest base jerk, yet Coupled has the lowest jerk at the parcel center. Coupled finishes just 0.06 s ahead of Even.</p>
+<p>With feedback, parcel-center jerk falls for all three searches. Coupled takes 4.74 s longer and jerk rises by 0.012% at one lower corner. Nimble saves 16.38 s.</p>
+<div class="note-links"><a href="results.csv" download>Download all six runs (CSV)</a><a href="#demo">Watch the climb</a></div>
+</section></main>
+<script>
+const run = document.querySelector('#run'), starts = Array.from(document.querySelectorAll('[data-start]'));
+document.querySelector('.jumps').hidden = false;
+for (const button of starts) button.onclick=()=>{
+  if(run.getBoundingClientRect().top<0)run.scrollIntoView({block:"center"}); const play=()=>{run.currentTime=Number(button.dataset.start);run.play().catch(()=>{})};
+  if(run.readyState>0)play();else{run.addEventListener('loadedmetadata',play,{once:true});run.load()}
+};
+run.addEventListener('timeupdate',()=>{starts.forEach((b,i)=>b.setAttribute('aria-current',String(run.currentTime>=+b.dataset.start&&(!starts[i+1]||run.currentTime<+starts[i+1].dataset.start))))});
+const views={"on": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1878.64</td><td>79.548</td><td>123.668</td></tr><tr><th scope=\"row\">Even</th><td>1906.20</td><td class=\"winner\">78.992</td><td>122.732</td></tr><tr><th scope=\"row\">Coupled</th><td>1906.14</td><td>79.589</td><td class=\"winner\">122.328</td></tr>", "Nimble finishes fastest. Even has the lowest base jerk, yet Coupled has the lowest jerk at the parcel center. Coupled finishes just 0.06 s ahead of Even."], "off": ["<tr><th scope=\"row\">Nimble</th><td class=\"winner\">1895.02</td><td>80.519</td><td>124.496</td></tr><tr><th scope=\"row\">Even</th><td>1914.10</td><td>79.906</td><td>124.298</td></tr><tr><th scope=\"row\">Coupled</th><td>1901.40</td><td class=\"winner\">79.092</td><td class=\"winner\">122.441</td></tr>", "Without the learned correction, Nimble remains fastest. Coupled has the lowest jerk at both the base and the parcel center. Comparing the two settings for Nimble isolates a 16.38 s time saving and a 0.67% reduction in parcel-center jerk."]};
+const buttons=document.querySelectorAll('[data-mode]');
+for(const b of buttons)b.onclick=()=>{
+  const [markup,comment]=views[b.dataset.mode];
+  document.querySelector('#values').innerHTML=markup;
+  document.querySelector('#finding').textContent=comment;
+  buttons.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+};
+</script>
+<footer><span>StairMimic · Scene 0 · MuJoCo 3.3.7</span><a href="#top">Back to top ↑</a></footer></body></html>

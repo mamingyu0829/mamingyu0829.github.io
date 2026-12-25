@@ -1,0 +1,7 @@
+scene,profile,learned_residual,placements,load_kg,elapsed_s,lag_ms,rms_jerk_base_m_s3,rms_jerk_box_center_m_s3,min_box_change_vs_off_pct,max_box_change_vs_off_pct
+0,Nimble,off,184,0.5,1895.02,20,80.519403,124.495999,,
+0,Nimble,on,184,0.5,1878.64,20,79.548127,123.667640,-1.025182,-0.353120
+0,Even,off,184,0.5,1914.10,20,79.906389,124.298431,,
+0,Even,on,184,0.5,1906.20,20,78.991605,122.732314,-1.406693,-1.015760
+0,Coupled,off,184,0.5,1901.40,20,79.091896,122.441121,,
+0,Coupled,on,184,0.5,1906.14,20,79.589135,122.327767,-0.128656,0.012137
