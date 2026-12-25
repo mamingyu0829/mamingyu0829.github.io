@@ -45,5 +45,34 @@ for(const b of buttons)b.onclick=()=>{
   document.querySelector('#finding').textContent=comment;
   buttons.forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
 };
+
+// Switch between the two static pages without losing the current section.
+const languageLink = document.querySelector('a.lang');
+const otherPage = languageLink.getAttribute('href');
+const sections = ['demo','method','results'].map(id => document.getElementById(id));
+function updateLanguageLink() {
+  const top = window.innerHeight * 0.40;
+  const anchor = sections.find(section => '#' + section.id === location.hash);
+  const anchored = anchor && window.scrollY > 0 && anchor.getBoundingClientRect().top >= -100 && anchor.getBoundingClientRect().top < window.innerHeight * 0.85;
+  const current = sections.filter(section => section.getBoundingClientRect().top <= top).pop();
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const id = atEnd && window.scrollY > 0 ? 'results' : anchored ? anchor.id : current ? current.id : '';
+  const off = document.querySelector('[data-mode="off"]').getAttribute('aria-pressed') === 'true';
+  const next = otherPage + (off ? '?correction=off' : '') + (id ? '#' + id : '');
+  if (languageLink.getAttribute('href') !== next) languageLink.setAttribute('href', next);
+}
+if (new URLSearchParams(location.search).get('correction') === 'off') {
+  document.querySelector('[data-mode="off"]').click();
+}
+let scrollTimer;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(updateLanguageLink, 160);
+}, {passive:true});
+window.addEventListener('hashchange', updateLanguageLink);
+window.addEventListener('pageshow', updateLanguageLink);
+window.addEventListener('resize', updateLanguageLink);
+document.querySelector('.switch').addEventListener('click', updateLanguageLink);
+updateLanguageLink();
 </script>
 <footer><span>StairMimic · Scene 0 · MuJoCo 3.3.7</span><a href="#top">Back to top ↑</a></footer></body></html>
