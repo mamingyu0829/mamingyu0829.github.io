@@ -3356,7 +3356,7 @@ body {
 /* The crest occupies the left square of the university's horizontal logo. */
 #collaboration-chen-feng .ref-logo { object-fit: cover; object-position: left center; padding: 4px 1px 4px 7px; }
 .top-nav-links { min-width: 0; }
-#project-pagic .project-thumb video {
+#project-stairmimic .project-thumb video {
   height: auto; aspect-ratio: 16 / 9; border-radius: 8px;
   box-shadow: 0 4px 10px rgba(0,0,0,.15); background: #111;
 }
@@ -3537,17 +3537,17 @@ body {
     </div>
   </div>
 </li>
-<li class="project-item" id="project-pagic" lang="en" style="scroll-margin-top:90px">
-  <div class="project-row">
+<li class="project-item" id="project-stairmimic" lang="en" style="scroll-margin-top:90px">
+  <div class="project-row" id="project-pagic" style="scroll-margin-top:90px">
     <div class="project-thumb" style="max-width:100% !important">
-      <video class="project-img-fixed" src="./pagic/preview.mp4" poster="./pagic/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A quadruped carries a parcel up a flight of stairs in MuJoCo"></video>
+      <video class="project-img-fixed" src="./stairmimic/preview.mp4" poster="./stairmimic/poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="StairMimic simulation of a quadruped carrying a parcel upstairs in MuJoCo"></video>
     </div>
-    <div class="project-info">
-      <p>
-        <span class="project-title"><a href="./pagic/index.html" target="_blank" rel="noopener">PaGIC: Stair Climbing with a Loaded Quadruped</a></span>
-        <span class="project-links-inline" style="display:block;margin:2px 0 0;white-space:normal">[<a href="./pagic/PaGIC-Scene0.mp4" target="_blank" rel="noopener">Demo</a>] [<a href="./pagic/index.html" target="_blank" rel="noopener">Website</a>] [<a href="./pagic/index.html#results" target="_blank" rel="noopener">Results</a>]</span>
-        <span class="project-keywords"><i>Keywords · Quadruped locomotion, residual learning, trajectory selection, payload stability, MuJoCo</i></span>
-        <span class="project-desc">PaGIC learns from paired changes in joint commands to choose a swing trajectory for the same foothold. In MuJoCo Scene 0, a quadruped carried a 0.5 kg parcel up 36 steps. With Nimble search, the learned correction cut climb time by <strong>16.38 s</strong> and reduced RMS jerk at the parcel center by <strong>0.67%</strong>. <small>(20× ascent, final 2 s at 1×.)</small></span>
+    <div class="project-info" style="min-width:0">
+      <p style="margin:0">
+        <span class="project-title"><a href="./stairmimic/index.html" target="_blank" rel="noopener">StairMimic: Learning Payload-Stable Quadruped Stair Climbing with a Differentiable World Model</a></span>
+        <span class="project-links-inline" style="display:block;margin:2px 0 0;white-space:normal">[<a href="./stairmimic/StairMimic-Scene0.mp4" target="_blank" rel="noopener">Demo</a>] [<a href="./stairmimic/index.html" target="_blank" rel="noopener">Website</a>] [<a href="./stairmimic/index.html#results" target="_blank" rel="noopener">Results</a>] [<a href="./stairmimic/results.csv" download>CSV</a>]</span>
+        <span class="project-keywords"><i>Keywords · Quadruped locomotion, differentiable world models, residual feedback, payload stability</i></span>
+        <span class="project-desc">StairMimic learns swing corrections through a differentiable world model. In MuJoCo Scene 0, a quadruped carried 0.5 kg up 36 steps. With Nimble search, feedback saved <strong>16.38 s</strong> and reduced parcel-center RMS jerk by <strong>0.67%</strong> at 20 ms spacing. <small>(MuJoCo Scene 0 · Nimble · ascent at 20×, final 2 s at 1×)</small></span>
       </p>
     </div>
   </div>
