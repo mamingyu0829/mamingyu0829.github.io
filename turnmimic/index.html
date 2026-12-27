@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurnMimic: Preserving Hand Trajectories During Humanoid Turns</title>
+  <meta name="description" content="TurnMimic: Preserving Hand Trajectories During Humanoid Turns. Bilingual videos and paired comparisons of TurnMimic in G1 simulation.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #132d47;
+      --text: #354d62;
+      --quiet: #536a7d;
+      --rule: #d8e1e7;
+      --sea: #006e68;
+      --warm: #b44423;
+    
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 5rem; color-scheme: light; }
+    html[lang="zh-CN"] [data-lang="en"], html[lang="en"] [data-lang="zh"],
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: white;
+      color: var(--ink);
+      font: 1rem/1.68 var(--sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, figure, ul, pre { margin: 0; }
+    h1, h2, h3 { line-height: 1.22; text-wrap: balance; }
+    p { color: var(--text); text-wrap: pretty; }
+    button, a { color: var(--sea); font: inherit; }
+    a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
+    button { cursor: pointer; background: none; padding: 0; border: 0; }
+    button:hover, a:hover { text-decoration: underline; text-underline-offset: .25em; }
+    :focus-visible { outline: 3px solid var(--sea); outline-offset: 4px; }
+    ::selection { background: #d4f1ed; color: var(--ink); }
+    .page { width: min(89%, clamp(52rem, 115vh, 66rem)); margin: 0 auto; }
+    .masthead, nav, .brand, .language, .link, figcaption, .actions {
+      display: flex;
+      align-items: center;
+    }
+    .masthead { position: sticky; top: 0; z-index: 3; background: white; min-height: 4rem; gap: 2rem; border-bottom: 1px solid var(--rule); }
+    .brand { gap: .65rem; margin-right: auto; font-weight: 600; font-size: .92rem; }
+    .brand svg { flex-shrink: 0; width: 2.8rem; height: 1.8rem; }
+    nav, .language { font-size: .89rem; }
+    nav { gap: 1.45rem; }
+    nav a { color: var(--text); text-decoration: none; }
+    .language { gap: .5rem; flex-shrink: 0; white-space: nowrap; }
+    .language::before { content: ""; height: 1rem; width: 1px; background: var(--rule); margin-right: .65rem; }
+    .language button { min-height: 2.75rem; padding-inline: .25rem; color: var(--quiet); }
+    .language button[aria-pressed="true"] { color: var(--sea); font-weight: 700; text-decoration: underline; text-underline-offset: .36em; }
+    .lead { padding: clamp(1.45rem, 3.5vh, 2.75rem) 0 1.28rem; }
+    h1 { font-size: clamp(1.9rem, min(4vw, 4.5vh), 2.65rem); letter-spacing: -.025em; }
+    html[lang="en"] h1 {
+      font: 600 clamp(2rem, min(3.9vw, 4.95vh), 2.95rem)/1.09 var(--serif);
+      letter-spacing: -.032em;
+    }
+    .lead p { margin-top: .75rem; font-size: 1.055rem; }
+    @media (min-width: 831px) {
+      .title-end { display: block; }
+    }
+    video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #edf2f5; border-radius: .35rem; }
+
+    figcaption { gap: 1.5rem; justify-content: space-between; padding-top: .95rem; }
+    .scene { font-size: .9rem; line-height: 1.6; color: var(--quiet); }
+    .measurement { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .72rem; color: var(--ink); }
+    .measurement span { white-space: nowrap; }
+    .measurement b { font-size: 1.1rem; }
+    .waist { color: var(--warm); }
+    .reserve { color: var(--sea); }
+    .link { display: inline-flex; gap: .38rem; min-height: 2.75rem; white-space: nowrap; font-size: .93rem; font-weight: 600; text-decoration: none; }
+    .link svg { width: 1.1em; height: 1.1em; }
+    .files { display: flex; flex-wrap:wrap; align-items: center; gap: .2rem 1.3rem; }
+    .files .link { font-size: .9rem; }
+    section, footer { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 2.15rem; }
+    h2 { font-size: clamp(1.27rem, 2.4vw, 1.68rem); letter-spacing: -.015em; }
+    html[lang="en"] h2 { font: 600 clamp(1.5rem, 3.1vw, 2rem)/1.16 var(--serif); }
+    .results { display: grid; align-items: start; grid-template-columns: 1fr 1.06fr; gap: 5%; }
+    .results p { margin-top: .85rem; }
+    .results strong { color: var(--sea); font-weight: 650; }
+    .results .note { font-size: .89rem; color: var(--quiet); margin-top: .78rem; }
+    table { width: 100%; border-collapse: collapse; text-align: right; line-height: 1.4; }
+    th, td { padding: .72rem .25rem; border-bottom: 1px solid var(--rule); }
+    th:first-child { text-align: left; padding-left: 0; }
+    thead th { color: var(--quiet); font-weight: 500; font-size: .85rem; padding-top: .1rem; vertical-align: bottom; }
+    tbody th { font-weight: 500; font-size: .92rem; }
+    td { white-space: nowrap; }
+    td:last-child { color: var(--sea); font-weight: 650; }
+    .comparison { display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: 4%; margin-top: 1.45rem; }
+    h3 { font: 600 clamp(1.32rem, 2.4vw, 1.78rem)/1.17 var(--serif); letter-spacing: -.015em; }
+    .comparison p { margin-top: .7rem; font-size: .97rem; }
+    .actions { gap: .2rem 1.3rem; flex-wrap: wrap; margin-top: .42rem; }
+    .actions .link { font-size: .88rem; }
+    footer { padding: 1.3rem 0 3rem; margin-top: 2rem; }
+    @media (max-width: 830px) {
+      .page { width: 92%; }
+      .masthead { gap: 1.1rem; }
+      .results, .comparison { grid-template-columns: 1fr; gap: 1.2rem; }
+      .comparison { align-items: start; }
+      .results p { margin-top: .6rem; }
+      .measurement { gap: 0 .45rem; }
+      .comparison video { max-width: 31rem; }
+    }
+    @media (max-width: 660px) {
+      .page { width: calc(100% - 2.25rem); }
+      .masthead { min-height: 3.5rem; gap: .25rem; }
+      .brand { font-size: .83rem; gap: .45rem; }
+      .brand svg { width: 2.05rem; }
+      nav, .language::before { display: none; }
+      .language { gap: .2rem; }
+      .lead { padding: 1.45rem 0 1.05rem; }
+      h1 { font-size: clamp(1.58rem, 6.8vw, 2rem); line-height: 1.28; }
+      html[lang="en"] h1 { font-size: clamp(1.54rem, 6.8vw, 2.16rem); }
+      .lead p, .results p { font-size: .96rem; }
+      .film { width: calc(100% + 2.25rem); margin-inline: -1.125rem; border-radius: 0; }
+      figcaption { flex-direction: column; align-items: start; gap: .2rem; }
+      .scene { font-size: .85rem; }
+      .measurement { margin-top: .22rem; }
+      .measurement b { font-size: 1rem; }
+      .measurement .arrow { display: none; }
+      .measurement .reserve { display: block; flex-basis: 100%; }
+      section { margin-top: 1.3rem; padding-top: 1.45rem; }
+      .comparison { margin-top: 1rem; gap: 1rem; }
+      .comparison video { max-width: none; }
+      table { font-size: .92rem; }
+      thead th { font-size: .77rem; }
+      tbody th { font-size: .85rem; }
+      .actions { column-gap: 1rem; }
+      footer { margin-top: 1.3rem; }
+    }
+    @media (max-width: 360px) {
+      .brand svg { display: none; }
+      .actions { gap: 0 .75rem; }
+      .actions .link { font-size: .83rem; }
+    }
+    .comparison h3 {color:var(--ink);}
+    .masthead .brand {line-height:1.25}
+    #results {padding-top:1.65rem}
+    #comparison {padding-bottom:.4rem}
+    .film {background:#0a1520}
+    @media (max-width: 380px) { .brand svg {display:none;} .brand {max-width: 9rem;} }
+    .actions button[aria-pressed="true"] { box-shadow: inset 0 -2px currentColor; font-weight: 700; }
+    .actions button[aria-pressed="false"] { color: #536a7d; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 48 30" fill="none" stroke-width="2.6" stroke-linecap="round">
+          <path d="M4 23C16 23 18 5 32 5H42" stroke="#c95531"/>
+          <path d="M4 23C20 23 20 16 42 16" stroke="#007870"/>
+          <circle cx="4" cy="23" r="3.3" fill="#132d47"/>
+          <circle cx="42" cy="5" r="3.3" fill="#c95531"/>
+          <circle cx="42" cy="16" r="3.3" fill="#007870"/>
+        </svg>
+        <span data-lang="zh">G1 人形机器人仿真</span><span data-lang="en">G1 humanoid simulation</span>
+      </div>
+      <nav>
+        <a href="#demo"><span data-lang="zh">演示</span><span data-lang="en">Demo</span></a>
+        <a href="#results"><span data-lang="zh">实验结果</span><span data-lang="en">Results</span></a>
+        <a href="#comparison"><span data-lang="zh">轨迹对比</span><span data-lang="en">Comparison</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="语言 / Language" hidden>
+        <button type="button" data-select="zh" lang="zh-CN" aria-pressed="false">中文</button>
+        <button type="button" data-select="en" lang="en" aria-pressed="true">English</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="lead" id="demo">
+        <h1>
+          <span data-lang="zh">TurnMimic · 人形机器人转身时的手部轨迹保持</span>
+          <span data-lang="en">TurnMimic: Preserving Hand Trajectories <span class="title-end">During Humanoid Turns</span></span>
+        </h1>
+        <p data-lang="zh">转身时，G1 的肩膀会把手带偏。TurnMimic 可以等手肘弯曲再转身，并提前调整手臂指令，让双手沿原轨迹运动。</p>
+        <p data-lang="en">As G1 turns, the shoulders pull the hands off course. TurnMimic can delay the turn until the elbow bends and adjust arm commands ahead of motor lag.</p>
+      </div>
+      <figure>
+          <div class="actions" style="margin-bottom:12px" aria-label="Video">
+            <button type="button" class="link" id="best" aria-pressed="true"><span data-lang="zh">重点对比 · 24 秒</span><span data-lang="en">Highlights · 24 s</span></button>
+            <button type="button" class="link" id="all" aria-pressed="false"><span data-lang="zh">完整演示 · 60 秒</span><span data-lang="en">Full demo · 60 s</span></button>
+          </div>
+        <video class="film" id="film" controls playsinline preload="metadata" poster="highlights_EN.jpg"
+               src="TurnMimic_Highlights_EN.mp4" aria-label="TurnMimic English demo" aria-describedby="scene">
+          <a href="TurnMimic_Highlights_CN.mp4">中文演示</a> · <a href="TurnMimic_Highlights_EN.mp4">English demo</a>
+        </video>
+        <figcaption>
+          <div class="scene" id="scene">
+            <span data-lang="zh">同一双手任务示例中的手掌位置误差峰值（目标转角 32.49°，采样频率 50 Hz）</span>
+            <span data-lang="en">Peak palm position error sampled at 50 Hz in one two-hand trial with a 32.49° target turn</span>
+            <div class="measurement">
+              <span class="waist"><span data-lang="zh">单独转腰</span><span data-lang="en">Waist only</span> <b>180.49 mm</b></span>
+              <span class="arrow" aria-hidden="true">→</span>
+              <span class="reserve">TurnMimic Reserve <b>9.88 mm</b></span>
+            </div>
+          </div>
+          <div class="files">
+            <a class="link" id="download" href="TurnMimic_Highlights_EN.mp4" download>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+              </svg>
+              <span data-lang="zh">下载当前视频</span><span data-lang="en">Download MP4</span>
+            </a>
+          </div>
+          <noscript><a href="TurnMimic_Highlights_EN.mp4" download>Download English demo</a></noscript>
+        </figcaption>
+      </figure>
+
+      <section class="results" id="results" aria-labelledby="result-title">
+        <div>
+          <h2 id="result-title">
+            <span data-lang="zh">Arc 多通过了 33 次大角度转身测试</span>
+            <span data-lang="en">Arc passed 33 more large-turn trials</span>
+          </h2>
+          <p data-lang="zh">在有骨盆支撑的 384 次 G1 大角度转身仿真中，TurnMimic Arc 通过了轨迹逆运动学通过的全部 317 例，并额外通过 33 例。两种方法可用的关节相同，转向容差均为 0.5°，约束检查频率为 500 Hz。通过率从 <strong>82.55% 提高到 91.15%</strong>。</p>
+          <p data-lang="en">In 384 large turns with pelvic support, TurnMimic Arc passed every trial that trajectory inverse kinematics (IK) passed and 33 more. Both methods used the same joints. With a 0.5° turn tolerance and checks at 500 Hz, the pass rate rose from <strong>82.55% to 91.15%</strong>.</p>
+        </div>
+        <div>
+          <table aria-labelledby="result-title">
+            <thead>
+              <tr>
+                <th scope="col"><span data-lang="zh">通过数 / 总数</span><span data-lang="en">Passed / total</span></th>
+                <th scope="col"><span data-lang="zh">轨迹逆运动学</span><span data-lang="en">Trajectory IK</span></th>
+                <th scope="col">TurnMimic Arc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span data-lang="zh">M 组</span><span data-lang="en">Group M</span></th>
+                <td>317 / 384</td><td>350 / 384</td>
+              </tr>
+              <tr>
+                <th scope="row"><span data-lang="zh">N 组复核</span><span data-lang="en">Group N</span></th>
+                <td>152 / 192</td><td>182 / 192</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note" data-lang="zh">N 组将轨迹逆运动学的求值上限从 80 提至 320 次，转向容差仍为 0.5°。轨迹逆运动学和 Arc 的通过率分别为 79.17% 和 94.79%。M 组中，Arc 和轨迹逆运动学的第 95 百分位规划时间分别为 10.05 秒和 2.49 秒。</p>
+          <p class="note" data-lang="en">In Group N, the pass rates were 79.17% for trajectory IK and 94.79% for Arc. The IK evaluation limit rose from 80 to 320 at the same 0.5° tolerance. In Group M, 95th-percentile planning time was 10.05 s for Arc and 2.49 s for trajectory IK.</p>
+        </div>
+      </section>
+
+      <section id="comparison" aria-labelledby="clip-title">
+        <h2 id="clip-title"><span data-lang="zh">轨迹对比</span><span data-lang="en">Comparison</span></h2>
+        <article class="comparison">
+          <video id="teaser" muted autoplay loop playsinline controls preload="metadata" poster="poster.jpg"
+                 src="TurnMimic_Teaser.mp4" aria-label="Waist-only and compensated turns, silent with English captions">
+            <a href="TurnMimic_Teaser.mp4">TurnMimic teaser</a>
+          </video>
+          <div>
+            <h3><span data-lang="en">How closely do the palms follow the target?</span><span data-lang="zh">双手离目标轨迹有多远？</span></h3>
+            <p data-lang="zh">两次仿真从同一姿态开始。圆环标出目标位置，实心点表示手掌位置。在这次转身中，与单独转腰相比，TurnMimic Reserve 将手掌位置误差峰值降低了 94.5%。</p>
+            <p data-lang="en">Both simulations start from the same pose. The rings mark the target positions and the dots track the palms. In this trial, TurnMimic Reserve reduced peak palm error by 94.5% compared with waist rotation alone.</p>
+            <div class="actions">
+              <button type="button" class="link" id="toggle" aria-controls="teaser" hidden>
+                <span data-lang="zh">播放短片</span><span data-lang="en">Play teaser</span>
+              </button>
+              <a class="link" href="TurnMimic_Teaser.mp4" download>
+                <span data-lang="zh">下载短片</span><span data-lang="en">Download teaser</span>
+              </a>
+              <a class="link" href="#film"><span data-lang="zh">查看演示 ↑</span><span data-lang="en">View demo ↑</span></a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <a class="link" href="../#project-turnmimic"><span data-lang="en">← Mingyu Ma · Projects</span><span data-lang="zh">← 马明瑜 · 项目</span></a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const film = $('film');
+      const teaser = $('teaser');
+      const toggle = $('toggle');
+      const buttons = document.querySelectorAll('[data-select]');
+      let sources = {zh: 'TurnMimic_Highlights_CN.mp4', en: 'TurnMimic_Highlights_EN.mp4'};
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let language = 'en';
+      let pending = null;
+      let isShort = true;
+      function setVersion(short) {
+        if (short===isShort) return;
+        isShort=short;
+        const stem=short?'TurnMimic_Highlights_':'TurnMimic_Demo_';
+        sources={zh:stem+'CN.mp4',en:stem+'EN.mp4'};
+        $('best').setAttribute('aria-pressed',String(short));
+        $('all').setAttribute('aria-pressed',String(!short));
+        $('download').href=sources[language];
+        pending=null;
+        film.poster=short?(language==='zh'?'highlights_CN.jpg':'highlights_EN.jpg'):'TurnMimic_cover.jpg';
+        film.src=sources[language];
+        film.play().catch(()=>{});
+      }
+      $('best').onclick=()=>setVersion(true);
+      $('all').onclick=()=>setVersion(false);
+      let inView = false;
+      let userPaused = false;
+      let userStarted = false;
+
+      function refreshToggle() {
+        toggle.querySelector('[data-lang="zh"]').textContent = teaser.paused ? '播放短片' : '暂停短片';
+        toggle.querySelector('[data-lang="en"]').textContent = teaser.paused ? 'Play teaser' : 'Pause teaser';
+      }
+
+      function updateTeaser() {
+        if (!inView || !film.paused || userPaused || (motion.matches && !userStarted)) {
+          teaser.pause();
+        } else if (teaser.paused) {
+          teaser.play().catch(refreshToggle);
+        }
+      }
+
+      function setLanguage(next) {
+        if (next === language || !(next === 'zh' || next === 'en')) return;
+        const english = next === 'en';
+        const time = pending ? pending.time : film.currentTime;
+        const rate = pending ? pending.rate : film.playbackRate;
+        const playing = !film.paused && !film.ended;
+        const anchor = document.querySelector(':target');
+        const pinned = anchor && Math.abs(anchor.getBoundingClientRect().top - 80) < 16;
+        language = next;
+        const url = new URL(location.href);
+        if (english) url.searchParams.delete('lang');
+        else url.searchParams.set('lang', 'zh');
+        if (location.protocol !== 'file:') history.replaceState(null, '', url);
+        document.documentElement.lang = english ? 'en' : 'zh-CN';
+        document.title = english ? 'TurnMimic: Preserving Hand Trajectories During Humanoid Turns' : 'TurnMimic · 人形机器人转身时的手部轨迹保持';
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.select === next)));
+        $('download').setAttribute('href', sources[next]);
+        film.setAttribute('aria-label', english ? 'TurnMimic English demo' : 'TurnMimic 中文演示');
+        teaser.setAttribute('aria-label', english ? 'Waist-only and compensated turns, silent with English captions' : '转腰与双手补偿对比，英文字幕，无声');
+        pending = {time, rate};
+        film.poster=isShort?(english?'highlights_EN.jpg':'highlights_CN.jpg'):'TurnMimic_cover.jpg';film.setAttribute('src', sources[next]);
+        film.load();
+        if (pinned) requestAnimationFrame(() => anchor.scrollIntoView());
+        if (playing) film.play().catch(() => {});
+      }
+
+      film.addEventListener('loadedmetadata', () => {
+        if (!pending) return;
+        const {time, rate} = pending;
+        pending = null;
+        if (Number.isFinite(time) && time > 0) {
+          film.currentTime = Number.isFinite(film.duration) ? Math.min(time, Math.max(0, film.duration - .05)) : time;
+        }
+        film.playbackRate = rate;
+      });
+      buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.select)));
+      document.querySelector('.language').hidden = false;
+      if (new URLSearchParams(location.search).get('lang') === 'zh') setLanguage('zh');
+
+      teaser.autoplay = false;
+      teaser.muted = true;
+      teaser.controls = false;
+      teaser.pause();
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        if (!teaser.paused) {
+          userPaused = true;
+          userStarted = false;
+          teaser.pause();
+          return;
+        }
+        userPaused = false;
+        userStarted = true;
+        film.pause();
+        teaser.play().catch(refreshToggle);
+      });
+      teaser.addEventListener('play', refreshToggle);
+      teaser.addEventListener('pause', refreshToggle);
+      film.addEventListener('play', () => teaser.pause());
+      film.addEventListener('pause', updateTeaser);
+      film.addEventListener('ended', updateTeaser);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting && entry.intersectionRatio >= .25;
+          updateTeaser();
+        }, {threshold: [0, .25]}).observe(teaser);
+      } else {
+        inView = true;
+        updateTeaser();
+      }
+      if (motion.addEventListener) motion.addEventListener('change', () => {
+        userStarted = false;
+        updateTeaser();
+      });
+
+    })();
+  </script>
+</body>
+</html>
